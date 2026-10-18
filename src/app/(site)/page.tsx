@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { FaEdit, FaSeedling, FaShareAlt, FaTasks } from "react-icons/fa";
 import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
+import HomeAnnouncementBanner from "@/components/home/HomeAnnouncementBanner";
 import ScrollFeature from "@/components/home/ScrollFeature";
 import { s3Media } from "@/lib/media";
 import { site } from "@/lib/site";
@@ -49,6 +50,8 @@ function fadeUp(delaySeconds: number) {
 export default function HomePage() {
   return (
     <>
+      <HomeAnnouncementBanner />
+
       {/* Hero */}
       <section className="relative flex min-h-[80vh] flex-col items-center justify-center overflow-hidden bg-cream px-6 pt-20 pb-12 text-center sm:px-8">
         <div

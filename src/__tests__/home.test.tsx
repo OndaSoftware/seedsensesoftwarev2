@@ -3,6 +3,14 @@ import HomePage from "@/app/(site)/page";
 import { site } from "@/lib/site";
 
 describe("HomePage", () => {
+  it("renders the new blog announcement banner", () => {
+    render(<HomePage />);
+    const bannerLink = screen.getByRole("link", {
+      name: /batch evaluate: faster field evaluations/i,
+    });
+    expect(bannerLink).toHaveAttribute("href", "/evaluate-multiple");
+  });
+
   it("renders the hero headline and demo CTA", () => {
     render(<HomePage />);
     expect(
