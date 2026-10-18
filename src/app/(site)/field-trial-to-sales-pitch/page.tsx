@@ -16,6 +16,7 @@ import ArticleCta from "@/components/blog/ArticleCta";
 import ArticleFigure from "@/components/blog/ArticleFigure";
 import BlogPostLayout from "@/components/blog/BlogPostLayout";
 import { Feature, FeatureGrid } from "@/components/blog/FeatureGrid";
+import { s3Media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title:
@@ -30,7 +31,7 @@ export default function FieldTrialToSalesPitchPage() {
   return (
     <BlogPostLayout slug="field-trial-to-sales-pitch">
       <ArticleFigure
-        src="/images/girl-farmer-tablet-field.jpg"
+        src={s3Media("girl-farmer-tablet-field.jpg")}
         alt="Agronomist reviewing seed trial data on a tablet in the field"
         width={1800}
         height={1201}

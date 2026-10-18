@@ -1,3 +1,5 @@
+import { s3Media } from "@/lib/media";
+
 interface ArticleVideoProps {
   src: string;
   caption?: string;
@@ -19,7 +21,7 @@ export default function ArticleVideo({
         preload="metadata"
         className="w-full rounded-xl bg-black shadow-[0_10px_30px_rgba(0,0,0,0.1)]"
       >
-        <source src={src} type="video/mp4" data-testid="article-video-source" />
+        <source src={s3Media(src)} type="video/mp4" data-testid="article-video-source" />
         Your browser does not support embedded videos.
       </video>
       {caption && (

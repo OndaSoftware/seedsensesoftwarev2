@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
+import { s3Media } from "@/lib/media";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -117,7 +118,7 @@ export default function AboutPage() {
           <Reveal delay={2} className="-order-1 md:order-none">
             <div className="relative">
               <Image
-                src="/images/pic02new.jpg"
+                src={s3Media("pic02new.jpg")}
                 alt="Onda Software Team"
                 width={612}
                 height={408}

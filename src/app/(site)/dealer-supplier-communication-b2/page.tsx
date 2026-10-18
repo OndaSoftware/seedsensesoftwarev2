@@ -10,6 +10,7 @@ import ArticleCta from "@/components/blog/ArticleCta";
 import ArticleFigure from "@/components/blog/ArticleFigure";
 import BlogPostLayout from "@/components/blog/BlogPostLayout";
 import { Feature, FeatureGrid } from "@/components/blog/FeatureGrid";
+import { s3Media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Bridging the Seed Trial Communication Gap | SeedSense",
@@ -21,7 +22,7 @@ export default function DealerSupplierCommunicationPage() {
   return (
     <BlogPostLayout slug="dealer-supplier-communication-b2">
       <ArticleFigure
-        src="/images/smallplots3.jpg"
+        src={s3Media("smallplots3.jpg")}
         alt="Seed trial plots viewed from above"
         width={800}
         height={500}

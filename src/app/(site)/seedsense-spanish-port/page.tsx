@@ -9,6 +9,7 @@ import ArticleCta from "@/components/blog/ArticleCta";
 import ArticleFigure from "@/components/blog/ArticleFigure";
 import BlogPostLayout from "@/components/blog/BlogPostLayout";
 import { Feature, FeatureGrid } from "@/components/blog/FeatureGrid";
+import { s3Media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "SeedSense in English, Spanish, and Portuguese | SeedSense",
@@ -20,7 +21,7 @@ export default function SeedsenseSpanishPortPage() {
   return (
     <BlogPostLayout slug="seedsense-spanish-port">
       <ArticleFigure
-        src="/images/pic03new.jpg"
+        src={s3Media("pic03new.jpg")}
         alt="Global seed trial teams in the field"
         width={612}
         height={408}

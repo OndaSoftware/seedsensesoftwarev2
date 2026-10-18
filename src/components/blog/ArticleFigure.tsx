@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { s3Media } from "@/lib/media";
 
 interface ArticleFigureProps {
   src: string;
@@ -24,7 +25,7 @@ export default function ArticleFigure({
 }: ArticleFigureProps) {
   const image = (
     <Image
-      src={src}
+      src={s3Media(src)}
       alt={alt}
       width={width}
       height={height}

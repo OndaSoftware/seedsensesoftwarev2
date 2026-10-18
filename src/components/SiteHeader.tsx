@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { s3Media } from "@/lib/media";
 import { navLinks } from "@/lib/site";
 import OpenAppButton from "@/components/OpenAppButton";
 import SessionCta from "@/components/SessionCta";
@@ -10,7 +11,7 @@ export default function SiteHeader() {
       <div className="relative flex w-full items-center justify-between px-4 sm:px-8">
         <Link href="/" aria-label="SeedSense home" className="transition-opacity hover:opacity-70">
           <Image
-            src="/images/sslogo.png"
+            src={s3Media("sslogo.png")}
             alt="SeedSense Logo"
             width={134}
             height={48}

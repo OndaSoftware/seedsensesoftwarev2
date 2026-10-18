@@ -9,6 +9,7 @@ import ArticleCta from "@/components/blog/ArticleCta";
 import ArticleFigure from "@/components/blog/ArticleFigure";
 import BlogPostLayout from "@/components/blog/BlogPostLayout";
 import { Feature, FeatureGrid } from "@/components/blog/FeatureGrid";
+import { s3Media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Automated Reports: Simplify Your Seed Trials with SeedSense",
@@ -20,7 +21,7 @@ export default function AutomatedReportsPage() {
   return (
     <BlogPostLayout slug="automated-reports">
       <ArticleFigure
-        src="/images/pic01new.jpg"
+        src={s3Media("pic01new.jpg")}
         alt="Seed trial evaluation and reporting"
         width={612}
         height={409}

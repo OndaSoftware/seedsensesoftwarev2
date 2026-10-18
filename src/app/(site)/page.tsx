@@ -4,6 +4,7 @@ import { FaEdit, FaSeedling, FaShareAlt, FaTasks } from "react-icons/fa";
 import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
 import ScrollFeature from "@/components/home/ScrollFeature";
+import { s3Media } from "@/lib/media";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -113,7 +114,7 @@ export default function HomePage() {
               className="block shrink-0 transition-opacity hover:opacity-75"
             >
               <Image
-                src="/images/seedway-logo.svg"
+                src={s3Media("seedway-logo.svg")}
                 alt="Seedway"
                 width={258}
                 height={160}
@@ -155,7 +156,7 @@ export default function HomePage() {
           "Photo capture and field annotations",
         ]}
         image={{
-          src: "/images/offline.jpeg",
+          src: s3Media("offline.jpeg"),
           alt: "Field work with SeedSense",
           width: 770,
           height: 1449,
@@ -178,7 +179,7 @@ export default function HomePage() {
           "Navigate to any trial site instantly",
         ]}
         image={{
-          src: "/images/ssmap.png",
+          src: s3Media("ssmap.png"),
           alt: "GPS Map View in SeedSense",
           width: 369,
           height: 800,
@@ -203,7 +204,7 @@ export default function HomePage() {
           "Side-by-side performance comparisons",
         ]}
         image={{
-          src: "/images/sseval.png",
+          src: s3Media("sseval.png"),
           alt: "Evaluation screen in SeedSense",
           width: 369,
           height: 800,
@@ -227,7 +228,7 @@ export default function HomePage() {
           "Cloud-accessible evaluation catalog",
         ]}
         image={{
-          src: "/images/email.jpeg",
+          src: s3Media("email.jpeg"),
           alt: "Report sharing with SeedSense",
           width: 828,
           height: 1792,
@@ -251,7 +252,7 @@ export default function HomePage() {
           "A living catalog of what to promote, sell, and drop",
         ]}
         image={{
-          src: "/images/variety-compare-overview.png",
+          src: s3Media("variety-compare-overview.png"),
           alt: "SeedSense web app comparing two varieties side by side",
           width: 1600,
           height: 861,

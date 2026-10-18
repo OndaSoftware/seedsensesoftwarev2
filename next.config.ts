@@ -21,7 +21,17 @@ const nextConfig: NextConfig = {
     // validates remote hostnames when unoptimized, so this is required even
     // though no optimisation happens. Unlisted videos still serve thumbnails
     // from this host.
-    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ytimg.com" },
+      {
+        protocol: "https",
+        hostname: "seed-sense-public-files.s3.us-east-2.amazonaws.com",
+      },
+      {
+        protocol: "https",
+        hostname: "seed-sense-public-files.s3.amazonaws.com",
+      },
+    ],
   },
 };
 

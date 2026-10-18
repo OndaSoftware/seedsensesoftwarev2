@@ -10,6 +10,7 @@ import ArticleFigure from "@/components/blog/ArticleFigure";
 import ArticleVideo from "@/components/blog/ArticleVideo";
 import BlogPostLayout from "@/components/blog/BlogPostLayout";
 import { Feature, FeatureGrid } from "@/components/blog/FeatureGrid";
+import { s3Media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title:
@@ -22,7 +23,7 @@ export default function EvaluateMultiplePage() {
   return (
     <BlogPostLayout slug="evaluate-multiple">
       <ArticleFigure
-        src="/images/evaluate-multiple-field.png"
+        src={s3Media("evaluate-multiple-field.png")}
         alt="Commercial onion trial plots in the field ready for evaluation"
         width={768}
         height={1024}
@@ -69,7 +70,7 @@ export default function EvaluateMultiplePage() {
       </ArticleP>
 
       <ArticleFigure
-        src="/images/evaluate-multiple-table.png"
+        src={s3Media("evaluate-multiple-table.png")}
         alt="SeedSense Batch Evaluate table showing varieties, scores, evaluation grades, maturity dates, and photos in one view"
         width={1024}
         height={545}
@@ -113,7 +114,7 @@ export default function EvaluateMultiplePage() {
       </ArticleP>
 
       <ArticleFigure
-        src="/images/evaluate-multiple-pinned.png"
+        src={s3Media("evaluate-multiple-pinned.png")}
         alt="Pinned trait column in the Batch Evaluate interface"
         width={1024}
         height={557}
@@ -141,7 +142,7 @@ export default function EvaluateMultiplePage() {
       </ArticleP>
 
       <ArticleFigure
-        src="/images/evaluate-multiple-photos.png"
+        src={s3Media("evaluate-multiple-photos.png")}
         alt="In-line photo capture modal in Batch Evaluate"
         width={1024}
         height={553}
@@ -163,7 +164,7 @@ export default function EvaluateMultiplePage() {
       </ArticleP>
 
       <ArticleVideo
-        src="/videos/evaluate-multiple-demo.mp4"
+        src={s3Media("evaluate-multiple-demo.mp4")}
         caption="Walk-through of Batch Evaluate: column pinning, trait scoring, and swift data entry."
       />
 

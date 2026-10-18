@@ -1,3 +1,5 @@
+import { s3Media } from "@/lib/media";
+
 export type PostCategory = "business-insights" | "product-features";
 
 export interface PostMeta {
@@ -27,7 +29,7 @@ export const posts: PostMeta[] = [
     category: "product-features",
     readTime: "4 min read",
     date: "October 2026",
-    image: "/images/evaluate-multiple-field.png",
+    image: s3Media("evaluate-multiple-field.png"),
     imageAlt: "Commercial onion trial plots in the field",
   },
   {
@@ -39,7 +41,7 @@ export const posts: PostMeta[] = [
     category: "business-insights",
     readTime: "5 min read",
     date: "August 2026",
-    image: "/images/seed-trial-meeting-room.jpg",
+    image: s3Media("seed-trial-meeting-room.jpg"),
     imageAlt:
       "Seed company team reviewing variety trial results in a meeting room",
   },
@@ -52,7 +54,7 @@ export const posts: PostMeta[] = [
     category: "business-insights",
     readTime: "5 min read",
     date: "April 2026",
-    image: "/images/girl-farmer-tablet-field.jpg",
+    image: s3Media("girl-farmer-tablet-field.jpg"),
     imageAlt: "Agronomist reviewing seed trial data on a tablet in the field",
   },
   {
@@ -64,7 +66,7 @@ export const posts: PostMeta[] = [
     category: "business-insights",
     readTime: "4 min read",
     date: "April 2025",
-    image: "/images/smallplots3.jpg",
+    image: s3Media("smallplots3.jpg"),
     imageAlt: "Seed trial plots in the field",
   },
   {
@@ -75,7 +77,7 @@ export const posts: PostMeta[] = [
     category: "business-insights",
     readTime: "5 min read",
     date: "March 2025",
-    image: "/images/mixedlettuce.jpg",
+    image: s3Media("mixedlettuce.jpg"),
     imageAlt: "Mixed lettuce varieties in trial",
   },
   {
@@ -86,7 +88,7 @@ export const posts: PostMeta[] = [
     category: "product-features",
     readTime: "4 min read",
     date: "2025",
-    image: "/images/pic01new.jpg",
+    image: s3Media("pic01new.jpg"),
     imageAlt: "Seed trial automated reporting",
   },
   {
@@ -97,7 +99,7 @@ export const posts: PostMeta[] = [
     category: "product-features",
     readTime: "5 min read",
     date: "2025",
-    image: "/images/pic02new.jpg",
+    image: s3Media("pic02new.jpg"),
     imageAlt: "Centralized seed trial data",
   },
   {
@@ -108,7 +110,7 @@ export const posts: PostMeta[] = [
     category: "product-features",
     readTime: "3 min read",
     date: "2025",
-    image: "/images/pic03new.jpg",
+    image: s3Media("pic03new.jpg"),
     imageAlt: "Global seed trial teams",
   },
 ];

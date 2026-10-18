@@ -9,6 +9,7 @@ import ArticleCta from "@/components/blog/ArticleCta";
 import ArticleFigure from "@/components/blog/ArticleFigure";
 import BlogPostLayout from "@/components/blog/BlogPostLayout";
 import { Feature, FeatureGrid } from "@/components/blog/FeatureGrid";
+import { s3Media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Where's Your Trial Data? How to Keep It All in One Place | SeedSense",
@@ -20,7 +21,7 @@ export default function WheresYourTrialDataPage() {
   return (
     <BlogPostLayout slug="wheres-your-trial-data">
       <ArticleFigure
-        src="/images/pic02new.jpg"
+        src={s3Media("pic02new.jpg")}
         alt="Seed trial field data collection"
         width={612}
         height={408}

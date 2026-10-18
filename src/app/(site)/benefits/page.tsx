@@ -8,6 +8,7 @@ import StakeholderSection, {
   PhotoFrame,
 } from "@/components/benefits/StakeholderSection";
 import Reveal from "@/components/Reveal";
+import { s3Media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Why SeedSense? - SeedSense",
@@ -120,7 +121,7 @@ export default function BenefitsPage() {
         ]}
         visual={
           <PhotoFrame
-            src="/images/girl-farmer-tablet-field.jpg"
+            src={s3Media("girl-farmer-tablet-field.jpg")}
             alt="Product developer entering trial data on a tablet in the field"
             width={1800}
             height={1201}
@@ -158,7 +159,7 @@ export default function BenefitsPage() {
         ]}
         visual={
           <PhoneFrame
-            src="/images/email.jpeg"
+            src={s3Media("email.jpeg")}
             alt="SeedSense email settings for sending trial maps to farmers and supplier reps"
             width={828}
             height={1792}
@@ -197,7 +198,7 @@ export default function BenefitsPage() {
         visual={
           <BrowserFrame>
             <Image
-              src="/images/variety-compare-overview.png"
+              src={s3Media("variety-compare-overview.png")}
               alt="SeedSense web app comparing two varieties side by side with aggregated scores"
               width={1600}
               height={861}

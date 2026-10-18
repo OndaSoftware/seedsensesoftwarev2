@@ -8,6 +8,7 @@ import MeetTheVarietyCatalogPage from "@/app/(site)/meet-the-variety-catalog/pag
 import SeedsenseSpanishPortPage from "@/app/(site)/seedsense-spanish-port/page";
 import SoftwareValuePage from "@/app/(site)/software-value-b1/page";
 import WheresYourTrialDataPage from "@/app/(site)/wheres-your-trial-data/page";
+import { s3Media } from "@/lib/media";
 import { categoryLabels, getPost } from "@/lib/posts";
 
 const pages: [slug: string, Page: ComponentType][] = [
@@ -60,15 +61,15 @@ describe("blog post specifics", () => {
     render(<EvaluateMultiplePage />);
     const sources = screen.getAllByTestId("article-video-source");
     expect(sources).toHaveLength(1);
-    expect(sources[0]).toHaveAttribute("src", "/videos/evaluate-multiple-demo.mp4");
+    expect(sources[0]).toHaveAttribute("src", s3Media("evaluate-multiple-demo.mp4"));
   });
 
   it("meet-the-variety-catalog embeds both product tour videos", () => {
     render(<MeetTheVarietyCatalogPage />);
     const sources = screen.getAllByTestId("article-video-source");
     expect(sources).toHaveLength(2);
-    expect(sources[0]).toHaveAttribute("src", "/videos/variety-catalog-tour.mov");
-    expect(sources[1]).toHaveAttribute("src", "/videos/variety-comparison-tour.mov");
+    expect(sources[0]).toHaveAttribute("src", s3Media("variety-catalog-tour.mov"));
+    expect(sources[1]).toHaveAttribute("src", s3Media("variety-comparison-tour.mov"));
   });
 
   it("dealer-supplier post renders the Seedway testimonial", () => {

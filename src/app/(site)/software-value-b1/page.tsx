@@ -9,6 +9,7 @@ import {
 import ArticleCta from "@/components/blog/ArticleCta";
 import ArticleFigure from "@/components/blog/ArticleFigure";
 import BlogPostLayout from "@/components/blog/BlogPostLayout";
+import { s3Media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "How SeedSense Boosts Profitability for Seed Companies | SeedSense",
@@ -20,7 +21,7 @@ export default function SoftwareValuePage() {
   return (
     <BlogPostLayout slug="software-value-b1">
       <ArticleFigure
-        src="/images/mixedlettuce.jpg"
+        src={s3Media("mixedlettuce.jpg")}
         alt="Mixed lettuce varieties in a seed trial"
         width={630}
         height={350}

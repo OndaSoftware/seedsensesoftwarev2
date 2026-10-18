@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { s3Media } from "@/lib/media";
 import { navLinks, site } from "@/lib/site";
 import OpenAppButton from "@/components/OpenAppButton";
 import SessionCta from "@/components/SessionCta";
@@ -14,7 +15,7 @@ export default function SiteFooter() {
           <div>
             <Link href="/" aria-label="SeedSense home">
               <Image
-                src="/images/sslogo.png"
+                src={s3Media("sslogo.png")}
                 alt="SeedSense Logo"
                 width={101}
                 height={36}

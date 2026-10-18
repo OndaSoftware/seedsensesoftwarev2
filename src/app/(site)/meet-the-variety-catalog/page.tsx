@@ -10,6 +10,7 @@ import ArticleFigure from "@/components/blog/ArticleFigure";
 import ArticleVideo from "@/components/blog/ArticleVideo";
 import BlogPostLayout from "@/components/blog/BlogPostLayout";
 import { Feature, FeatureGrid } from "@/components/blog/FeatureGrid";
+import { s3Media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title:
@@ -22,7 +23,7 @@ export default function MeetTheVarietyCatalogPage() {
   return (
     <BlogPostLayout slug="meet-the-variety-catalog">
       <ArticleFigure
-        src="/images/seed-trial-meeting-room.jpg"
+        src={s3Media("seed-trial-meeting-room.jpg")}
         alt="Seed company team reviewing variety trial results in a meeting room"
         width={1536}
         height={1024}
@@ -61,7 +62,7 @@ export default function MeetTheVarietyCatalogPage() {
       </ArticleP>
 
       <ArticleFigure
-        src="/images/variety-catalog-grid.png"
+        src={s3Media("variety-catalog-grid.png")}
         alt="SeedSense Variety Catalog showing variety cards with total trials, completed evaluations, average score, and average maturity"
         width={1024}
         height={548}
@@ -100,7 +101,7 @@ export default function MeetTheVarietyCatalogPage() {
       <ArticleP>Here is a quick tour of the catalog in action:</ArticleP>
 
       <ArticleVideo
-        src="/videos/variety-catalog-tour.mov"
+        src={s3Media("variety-catalog-tour.mov")}
         caption="Browsing and filtering the Variety Catalog to shortlist candidates."
       />
 
@@ -112,7 +113,7 @@ export default function MeetTheVarietyCatalogPage() {
       </ArticleP>
 
       <ArticleFigure
-        src="/images/variety-catalog-compare-select.png"
+        src={s3Media("variety-catalog-compare-select.png")}
         alt="Selecting two varieties in the Variety Catalog for comparison"
         width={1600}
         height={854}
@@ -126,7 +127,7 @@ export default function MeetTheVarietyCatalogPage() {
       </ArticleP>
 
       <ArticleFigure
-        src="/images/variety-compare-overview.png"
+        src={s3Media("variety-compare-overview.png")}
         alt="Side by side comparison of two pepper varieties with days to maturity, evaluations, and average score"
         width={1600}
         height={861}
@@ -142,7 +143,7 @@ export default function MeetTheVarietyCatalogPage() {
       </ArticleP>
 
       <ArticleFigure
-        src="/images/variety-compare-charts.png"
+        src={s3Media("variety-compare-charts.png")}
         alt="Performance versus check charts comparing overall scores of two varieties by trial location"
         width={1600}
         height={859}
@@ -167,7 +168,7 @@ export default function MeetTheVarietyCatalogPage() {
       </ArticleP>
 
       <ArticleFigure
-        src="/images/variety-compare-photos.png"
+        src={s3Media("variety-compare-photos.png")}
         alt="Field evaluation photos of two pepper varieties shown side by side"
         width={1800}
         height={969}
@@ -181,7 +182,7 @@ export default function MeetTheVarietyCatalogPage() {
       </ArticleP>
 
       <ArticleFigure
-        src="/images/variety-compare-maps.png"
+        src={s3Media("variety-compare-maps.png")}
         alt="Trial location maps for two varieties shown side by side"
         width={1800}
         height={967}
@@ -191,7 +192,7 @@ export default function MeetTheVarietyCatalogPage() {
       <ArticleP>Watch the full comparison flow here:</ArticleP>
 
       <ArticleVideo
-        src="/videos/variety-comparison-tour.mov"
+        src={s3Media("variety-comparison-tour.mov")}
         caption="Comparing two varieties from summary stats to charts, photos, and trial locations."
       />
 
