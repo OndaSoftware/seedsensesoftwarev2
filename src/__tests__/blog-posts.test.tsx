@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import type { ComponentType } from "react";
 import AutomatedReportsPage from "@/app/(site)/automated-reports/page";
 import DealerSupplierCommunicationPage from "@/app/(site)/dealer-supplier-communication-b2/page";
+import EvaluateMultiplePage from "@/app/(site)/evaluate-multiple/page";
 import FieldTrialToSalesPitchPage from "@/app/(site)/field-trial-to-sales-pitch/page";
 import MeetTheVarietyCatalogPage from "@/app/(site)/meet-the-variety-catalog/page";
 import SeedsenseSpanishPortPage from "@/app/(site)/seedsense-spanish-port/page";
@@ -10,6 +11,7 @@ import WheresYourTrialDataPage from "@/app/(site)/wheres-your-trial-data/page";
 import { categoryLabels, getPost } from "@/lib/posts";
 
 const pages: [slug: string, Page: ComponentType][] = [
+  ["evaluate-multiple", EvaluateMultiplePage],
   ["meet-the-variety-catalog", MeetTheVarietyCatalogPage],
   ["field-trial-to-sales-pitch", FieldTrialToSalesPitchPage],
   ["dealer-supplier-communication-b2", DealerSupplierCommunicationPage],
@@ -54,6 +56,13 @@ describe.each(pages)("blog post page: %s", (slug, Page) => {
 });
 
 describe("blog post specifics", () => {
+  it("evaluate-multiple embeds the demo video", () => {
+    render(<EvaluateMultiplePage />);
+    const sources = screen.getAllByTestId("article-video-source");
+    expect(sources).toHaveLength(1);
+    expect(sources[0]).toHaveAttribute("src", "/videos/evaluate-multiple-demo.mp4");
+  });
+
   it("meet-the-variety-catalog embeds both product tour videos", () => {
     render(<MeetTheVarietyCatalogPage />);
     const sources = screen.getAllByTestId("article-video-source");

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const featuredExcerpt =
-  "Collecting clean trial data is only the first step. The new Variety Catalog turns seasons of evaluations into clear answers about which varieties to promote, sell, and drop.";
+  "Long trials should not mean slow evaluations. Inspired by direct feedback from the Seedway team, Batch Evaluate introduces a table-based evaluation interface that gives field teams the autonomy to score trials row by row or pin traits to complete evaluations significantly faster.";
 
 export default function AllBlogsPage() {
   return (

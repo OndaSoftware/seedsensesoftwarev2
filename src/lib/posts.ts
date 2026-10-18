@@ -19,6 +19,18 @@ export const categoryLabels: Record<PostCategory, string> = {
 /** Ordered newest-first, mirroring the original all-blogs.html grid. */
 export const posts: PostMeta[] = [
   {
+    slug: "evaluate-multiple",
+    title:
+      "Batch Evaluate: Faster Field Evaluations, Built Around How Ground Teams Work",
+    excerpt:
+      "Long trials should not mean slow evaluations. Inspired by direct feedback from the Seedway team, Batch Evaluate introduces a table-based evaluation interface that gives field teams the autonomy to score trials row by row or pin traits to complete evaluations significantly faster.",
+    category: "product-features",
+    readTime: "4 min read",
+    date: "October 2026",
+    image: "/images/evaluate-multiple-field.png",
+    imageAlt: "Commercial onion trial plots in the field",
+  },
+  {
     slug: "meet-the-variety-catalog",
     title:
       "Meet the Variety Catalog: Find Your Next Winning Variety in Your Trial Data",

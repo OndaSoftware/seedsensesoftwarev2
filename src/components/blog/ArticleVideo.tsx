@@ -1,12 +1,17 @@
 interface ArticleVideoProps {
   src: string;
   caption?: string;
+  className?: string;
 }
 
 /** An embedded article video with the shared rounded/shadow treatment. */
-export default function ArticleVideo({ src, caption }: ArticleVideoProps) {
+export default function ArticleVideo({
+  src,
+  caption,
+  className = "",
+}: ArticleVideoProps) {
   return (
-    <figure className="my-8">
+    <figure className={`my-8 ${className}`}>
       <video
         controls
         muted
