@@ -27,6 +27,10 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      # Gate the deploy on the test suite. These tests existed but nothing in CI
+      # ran them, so a failure could only ever be caught by hand.
+      - name: Run tests
+        run: npm test
       - name: Build static export
         run: npm run build
       - name: Upload Pages artifact
