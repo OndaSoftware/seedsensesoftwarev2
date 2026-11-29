@@ -1,4 +1,8 @@
+"use client";
+
 import { Video } from "lucide-react";
+
+import { useT } from "@/i18n/client";
 
 /**
  * Stands in for an article's walkthrough until the video is recorded.
@@ -12,18 +16,19 @@ import { Video } from "lucide-react";
  * the article changes.
  */
 export function VideoPlaceholder({ title }: { title: string }) {
+  const t = useT();
   return (
     <div
       role="note"
-      aria-label={`Video walkthrough for ${title} is not available yet`}
+      aria-label={t("Video walkthrough for {title} is not available yet", { title })}
       className="my-6 flex items-center gap-3 rounded-xl border border-dashed border-border bg-muted/40 px-4 py-3"
     >
       <Video className="size-4 shrink-0 text-muted-foreground" aria-hidden />
       <p className="text-sm text-muted-foreground">
         <span className="font-medium text-foreground">
-          Video walkthrough coming soon.
+          {t("Video walkthrough coming soon.")}
         </span>{" "}
-        The written steps below cover everything in the meantime.
+        {t("The written steps below cover everything in the meantime.")}
       </p>
     </div>
   );

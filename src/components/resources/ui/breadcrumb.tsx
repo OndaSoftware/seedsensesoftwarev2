@@ -1,13 +1,17 @@
+"use client"
+
 import * as React from "react"
 import { Slot } from "radix-ui"
 
+import { useT } from "@/i18n/client"
 import { cn } from "@/lib/resources/utils"
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
+  const t = useT()
   return (
     <nav
-      aria-label="breadcrumb"
+      aria-label={t("Breadcrumb")}
       data-slot="breadcrumb"
       className={cn(className)}
       {...props}
@@ -93,6 +97,7 @@ function BreadcrumbEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
+  const t = useT()
   return (
     <span
       data-slot="breadcrumb-ellipsis"
@@ -106,7 +111,7 @@ function BreadcrumbEllipsis({
     >
       <MoreHorizontalIcon
       />
-      <span className="sr-only">More</span>
+      <span className="sr-only">{t("More")}</span>
     </span>
   )
 }

@@ -16,11 +16,11 @@ import { buildSearchIndex } from "@/lib/resources/search-index";
  * See src/lib/resources/no-index.ts for the three layers asserted here.
  */
 describe("keeping the help center out of search engines", () => {
-  it("disallows /resources/ while leaving the marketing site crawlable", () => {
+  it("disallows /resources/ in every language while leaving the marketing site crawlable", () => {
     expect(robots().rules).toEqual({
       userAgent: "*",
       allow: "/",
-      disallow: "/resources/",
+      disallow: ["/resources/", "/es/resources/", "/pt/resources/"],
     });
   });
 

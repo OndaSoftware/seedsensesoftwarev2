@@ -1,0 +1,137 @@
+---
+title: Exportar e enviar relatórios do ensaio por e-mail
+description: Como gerar o mapa do ensaio e o relatório de avaliações em PDF, enviá-los por e-mail a produtores, fornecedores e equipes, e o que cada destinatário pode ver.
+order: 6
+popular: true
+videoPending: true
+updated: "2026-09-01"
+keywords: ["relatório", "pdf", "e-mail", "mapa do ensaio", "avaliações", "exportar", "enviar", "fornecedor", "email"]
+---
+
+Cada ensaio pode gerar dois PDFs e enviá-los por e-mail sem que você precise
+baixar nada antes.
+
+No **celular**, eles ficam no final da tela de detalhes do ensaio. Na **web**,
+ficam no menu **Ações** do ensaio. São os mesmos dois relatórios nos dois casos.
+
+## Os dois relatórios
+
+**Mapa do ensaio** é o layout das parcelas: a imagem do mapa com o produtor, a
+cultura, a zona, a data de plantio, a data de colheita e o tipo de produto
+químico do ensaio impressos ao lado. É a folha que você entrega a quem vai
+percorrer o campo, e boa parte do setor já sabe como ela é.
+
+**Relatório de avaliações** é a pontuação: cada variedade avaliada com suas
+características e atributos de característica, pontuação, pontos fortes, pontos
+fracos, conclusão e fotos. As variedades testemunha são marcadas com `(CH)` e as
+de campo com `(FV)`, para que quem lê veja em relação a que tudo foi medido.
+
+## Baixando um PDF
+
+<Steps>
+  <Step title="Abra o ensaio">
+    No celular, role até o final; na web, abra **Ações**.
+  </Step>
+  <Step title="Escolha Gerar mapa do ensaio ou Gerar relatório de avaliações">
+    O PDF é gerado no servidor, então é preciso estar conectado: sem sinal, o
+    app avisa em vez de produzir um arquivo vazio.
+  </Step>
+  <Step title="Dê um momento">
+    Os dois levam alguns segundos para serem gerados. Quando terminar, você pode
+    abri-lo e, a partir daí, visualizar, baixar ou imprimir.
+  </Step>
+</Steps>
+
+Marcar o ensaio como concluído antes é uma boa prática, não uma exigência: você
+pode gerar qualquer um dos relatórios a qualquer momento.
+
+## Enviando um relatório por e-mail
+
+**Enviar e-mails** envia os mesmos dois relatórios como um link. Os destinatários
+abrem o link para visualizar, baixar ou imprimir; nada chega como anexo.
+
+<Steps>
+  <Step title="Escolha o tipo de e-mail">
+    Mapa do ensaio ou Relatório de avaliações: um por envio.
+  </Step>
+  <Step title="Escolha os destinatários">
+    Avaliador, Produtor, Representantes de fornecedores e Equipes. Representantes
+    de fornecedores e Equipes se expandem para que você possa marcar fornecedores
+    ou equipes individuais em vez de todos.
+  </Step>
+  <Step title="Decida sobre Cc ao avaliador">
+    Deixe ativado. Organizações grandes têm filtros de e-mail que descartam essas
+    mensagens sem avisar, e uma cópia na sua própria caixa de entrada é como você
+    descobre que o envio funcionou.
+  </Step>
+  <Step title="Envie">
+    Você precisa de um tipo de e-mail e de pelo menos um destinatário para que o
+    botão Enviar faça alguma coisa.
+  </Step>
+</Steps>
+
+## Fornecedores veem apenas o próprio material
+
+Esta é a coisa mais importante desta página.
+
+**Um representante de fornecedor recebe uma versão do relatório contendo as
+próprias variedades, mais a variedade de campo e a variedade testemunha, e
+nada mais.** As entradas dos concorrentes são removidas antes de o PDF ser
+gerado.
+
+Assim, um ensaio com dez entradas da Sakata, duas da Enza e uma testemunha gera
+um relatório da Sakata com onze linhas e um relatório da Enza com três. Cada
+fornecedor vê o que precisa para julgar o próprio material em relação ao padrão,
+e não consegue ver o que mais ninguém colocou no campo.
+
+<Callout variant="note">
+  A filtragem é feita por destinatário, então um único envio para "todos os
+  fornecedores" gera um relatório corretamente reduzido para cada um deles. Você
+  não precisa fazer o envio uma vez por fornecedor.
+</Callout>
+
+## Equipes veem tudo
+
+As equipes são o caso oposto. Quem faz parte de uma equipe, interna ou externa,
+recebe a **cópia interna completa**, sem edição e sem nada omitido.
+
+É para isso que servem as equipes: uma equipe de vendas, uma equipe de
+melhoramento genético, desenvolvimento de produtos da Costa Oeste, todo o time de
+DP. Configure-as em [Configurações de dados](/data-and-sync/data-settings) e
+elas viram um grupo de destinatários que você pode marcar.
+
+Como uma equipe pode incluir endereços externos e mesmo assim recebe o relatório
+sem edição, confira quem está em uma equipe antes de usá-la em um envio.
+
+## De onde vem o endereço de cada destinatário
+
+Um endereço ausente é o motivo mais comum de um e-mail não chegar.
+
+| Destinatário | Endereço usado |
+| --- | --- |
+| Avaliador | O e-mail da sua própria conta |
+| Produtor | Todos os endereços em Configurações de dados → E-mails do produtor para o produtor do ensaio |
+| Representantes de fornecedores | Representantes dos fornecedores cujas variedades estão neste ensaio |
+| Equipes | Membros ativos das equipes que você marcou |
+
+Os representantes de fornecedores são filtrados ainda mais: um representante só é
+incluído se estiver marcado para todas as áreas ou atribuído à área deste ensaio
+em **Áreas de representantes de fornecedores**. Um representante que cobre outra
+área não receberá e-mails sobre este ensaio, o que normalmente é o que você quer
+e, de vez em quando, uma surpresa.
+
+<Callout variant="warning">
+  "Error when sending email. Please verify that valid email addresses are
+  defined on Data Settings" significa que os destinatários que você escolheu não
+  correspondem a nenhum endereço. Confira
+  [Produtores, fornecedores e representantes](/data-and-sync/farmers-suppliers-and-reps)
+  antes de presumir que o envio falhou.
+</Callout>
+
+## Exportando vários ensaios de uma vez
+
+Os relatórios acima cobrem um único ensaio. Para exportar vários ensaios, use
+**Exportar catálogo** no [catálogo de ensaios](/trials/the-trial-catalog)
+(CSV) ou no [catálogo de avaliações](/evaluations/the-evaluation-catalog)
+(CSV ou PDF). Os dois exportam exatamente o que seus filtros atuais selecionaram,
+e os dois estão disponíveis apenas na web.

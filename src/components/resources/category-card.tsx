@@ -1,6 +1,8 @@
-import Link from "next/link";
+"use client";
 
 import { CategoryIcon } from "@/components/resources/category-icon";
+import { useT } from "@/i18n/client";
+import Link from "@/i18n/link";
 import type { CategoryWithArticles } from "@/lib/resources/content";
 
 /**
@@ -19,6 +21,7 @@ export function CategoryGrid({
 }: {
   categories: CategoryWithArticles[];
 }) {
+  const t = useT();
   return (
     <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
       {categories.map((category) => (
@@ -40,7 +43,7 @@ export function CategoryGrid({
           </span>
 
           <span className="tabular mt-1 text-xs text-muted-foreground/70">
-            {category.articleCount} guides
+            {t("{count} guides", { count: category.articleCount })}
           </span>
         </Link>
       ))}

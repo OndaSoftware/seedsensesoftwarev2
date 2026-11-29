@@ -1,0 +1,116 @@
+---
+title: Administrar la configuración de datos
+description: Los seis grupos de datos de referencia con los que se construye cada ensayo y el orden en que deben crearse.
+order: 4
+youtubeId: jPPzqS8VgT0
+videoDuration: "8:38"
+videoTitle: "Data Settings and Adding in New Varieties"
+updated: "2026-09-01"
+keywords: ["configuración de datos", "datos de referencia", "configuración inicial", "administración", "cultivos", "zonas"]
+---
+
+**Configuración de datos** reúne todo lo que se necesita para armar un ensayo.
+Nada de esto es trabajo de campo: son las listas de las que se nutren el
+formulario del ensayo, el formulario de evaluación y los destinatarios de los
+correos. Déjalo bien hecho una vez y el resto de la temporada será elegir
+opciones de listas desplegables.
+
+También es la razón por la que la app funciona en un campo sin señal. Cada una
+de estas listas se guarda en el dispositivo, así que el formulario del ensayo y
+el de evaluación se pueden completar con datos locales, sin esperar una red que
+no está. El detalle de esta sección es lo que te da esa posibilidad.
+
+Lo encuentras al final de la barra lateral en la web y en **Inicio** en el
+móvil: barra lateral, inicio y luego Configuración de datos, debajo del mapa.
+
+<Callout variant="note">
+  La mayoría de las personas nunca necesita abrirla. Suele mantenerla un
+  administrador, o quien trabaje más de cerca con nosotros en la configuración.
+  La excepción son las **Variedades**, que casi todos usan; consulta
+  [Agregar una variedad](/varieties/add-a-variety).
+</Callout>
+
+Hay un cuadro de búsqueda en la parte superior de la página; con dieciocho
+opciones, suele ser más rápido que revisarlas una por una.
+
+## Los seis grupos
+
+### Gestión de cultivos
+
+Los **Cultivos** son el nivel superior. Las **Clasificaciones de cultivo** van
+dentro de un cultivo y las **Variedades** dentro de una clasificación, y así es
+como una variedad sabe a qué cultivo pertenece sin que tú se lo asignes
+directamente. Consulta
+[Importar variedades en bloque](/varieties/bulk-add-varieties).
+
+### Gestión de agricultores
+
+Los **Agricultores** son los productores en cuyas tierras haces ensayos. Los
+**Correos de agricultores** son las direcciones que reciben los informes de
+ensayo: un agricultor puede tener varias, y a uno sin ninguna simplemente se lo
+omite cuando envías un informe por correo.
+
+### Datos geográficos
+
+Cinco niveles, cada uno anidado en el anterior:
+
+**Costas → Regiones → Estados → Áreas → Zonas**
+
+Un ensayo se ubica en una **zona** y luego se le asignan el rancho y el campo
+como texto libre. Por eso una zona tiene que existir antes que el ensayo, y para
+crearla ya deben existir el área, el estado, la región y la costa que la
+contienen.
+
+### Gestión de proveedores
+
+Los **Proveedores** suministran las variedades que pruebas. Los
+**Representantes de proveedores** son las personas de esos proveedores, y las
+**Áreas de representantes de proveedores** controlan qué áreas cubre cada
+representante. Esta última decide quién recibe realmente un informe de ensayo;
+consulta
+[Exportar y enviar por correo los informes de ensayo](/trials/reports-and-emails).
+
+### Gestión de características
+
+Las **Características** son lo que puntúan los evaluadores y las **Opciones de
+característica** son las respuestas que admite cada una. Luego las
+características se asocian a los cultivos, de modo que el formulario de
+evaluación solo muestra lo relevante para lo que está sembrado.
+
+### Gestión de equipos
+
+Los **Equipos** agrupan personas y los **Miembros del equipo** son las personas
+que los integran. Los equipos son una opción de destinatario al enviar informes
+por correo, así que conviene configurarlos incluso en una organización pequeña.
+
+## El orden para construirlo
+
+<Steps>
+  <Step title="Geografía, de arriba hacia abajo">
+    Costas, luego regiones, luego estados, luego áreas y luego zonas.
+  </Step>
+  <Step title="Cultivos y luego clasificaciones">
+    No se pueden agregar variedades hasta que exista una clasificación para su
+    cultivo.
+  </Step>
+  <Step title="Proveedores, luego representantes y luego áreas de representantes">
+    Las áreas de representantes dependen de que existan tanto los representantes
+    como las áreas.
+  </Step>
+  <Step title="Agricultores y luego correos de agricultores">
+    Un correo tiene que estar asociado a un agricultor.
+  </Step>
+  <Step title="Características, luego opciones de característica y luego características por cultivo">
+    Asociar las características a un cultivo es el paso que la gente olvida, y
+    es la razón por la que un formulario de evaluación aparece vacío.
+  </Step>
+  <Step title="Variedades al final">
+    Necesitan que ya existan una clasificación y un proveedor.
+  </Step>
+</Steps>
+
+<Callout variant="tip">
+  Configuración de datos también está en la barra inferior de la app móvil, así
+  que puedes hacer una corrección en el campo sin esperar a volver a tu
+  escritorio.
+</Callout>

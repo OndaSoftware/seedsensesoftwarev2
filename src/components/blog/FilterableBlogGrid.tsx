@@ -1,19 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/i18n/client";
+import { msg } from "@/i18n/translate";
 import { BlogCard } from "@/components/blog/BlogCard";
 import type { PostCategory, PostMeta } from "@/lib/posts";
 
 type Filter = "all" | PostCategory;
 
 const filters: { value: Filter; label: string }[] = [
-  { value: "all", label: "All Topics" },
-  { value: "business-insights", label: "Business Insights" },
-  { value: "product-features", label: "Product Features" },
+  { value: "all", label: msg("All Topics") },
+  { value: "business-insights", label: msg("Business Insights") },
+  { value: "product-features", label: msg("Product Features") },
 ];
 
 /** The "All Articles" filter bar + card grid from the blog index page. */
 export default function FilterableBlogGrid({ posts }: { posts: PostMeta[] }) {
+  const t = useT();
   const [active, setActive] = useState<Filter>("all");
 
   const visible =
@@ -34,7 +37,7 @@ export default function FilterableBlogGrid({ posts }: { posts: PostMeta[] }) {
                 : "border-sage/55 bg-white text-[#4a5568] hover:border-primary hover:text-primary"
             }`}
           >
-            {filter.label}
+            {t(filter.label)}
           </button>
         ))}
       </div>

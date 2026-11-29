@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/i18n/client";
 import { s3Media } from "@/lib/media";
 
 interface ArticleVideoProps {
@@ -12,6 +15,7 @@ export default function ArticleVideo({
   caption,
   className = "",
 }: ArticleVideoProps) {
+  const t = useT();
   return (
     <figure className={`my-8 ${className}`}>
       <video
@@ -22,7 +26,7 @@ export default function ArticleVideo({
         className="w-full rounded-xl bg-black shadow-[0_10px_30px_rgba(0,0,0,0.1)]"
       >
         <source src={s3Media(src)} type="video/mp4" data-testid="article-video-source" />
-        Your browser does not support embedded videos.
+        {t("Your browser does not support embedded videos.")}
       </video>
       {caption && (
         <figcaption className="mt-3 text-center text-[0.85rem] text-[#718096]">

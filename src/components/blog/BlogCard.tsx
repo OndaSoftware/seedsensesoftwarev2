@@ -1,9 +1,13 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
+import { useT } from "@/i18n/client";
 import { FaArrowRight, FaRegClock } from "react-icons/fa";
 import { categoryLabels, type PostMeta } from "@/lib/posts";
 
 function CategoryBadge({ post }: { post: PostMeta }) {
+  const t = useT();
   const isBusinessInsights = post.category === "business-insights";
   return (
     <span
@@ -11,23 +15,25 @@ function CategoryBadge({ post }: { post: PostMeta }) {
         isBusinessInsights ? "bg-navy" : "bg-primary"
       }`}
     >
-      {categoryLabels[post.category]}
+      {t(categoryLabels[post.category])}
     </span>
   );
 }
 
 function PostMetaBar({ post }: { post: PostMeta }) {
+  const t = useT();
   return (
     <div className="mb-3.5 flex items-center gap-2 text-[0.82rem] text-[#718096]">
       <FaRegClock aria-hidden className="text-[0.78rem]" />
-      <span>{post.readTime}</span>
+      <span>{t(post.readTime)}</span>
       <span className="opacity-40">·</span>
-      <span>{post.date}</span>
+      <span>{t(post.date)}</span>
     </div>
   );
 }
 
 export function BlogCard({ post }: { post: PostMeta }) {
+  const t = useT();
   return (
     <Link
       href={`/${post.slug}`}
@@ -36,7 +42,7 @@ export function BlogCard({ post }: { post: PostMeta }) {
       <div className="relative aspect-video overflow-hidden">
         <Image
           src={post.image}
-          alt={post.imageAlt}
+          alt={t(post.imageAlt)}
           fill
           sizes="(max-width: 900px) 100vw, 50vw"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
@@ -46,13 +52,13 @@ export function BlogCard({ post }: { post: PostMeta }) {
       <div className="flex flex-1 flex-col p-7">
         <PostMetaBar post={post} />
         <h3 className="heading-card mt-2 mb-3 text-ink">
-          {post.title}
+          {t(post.title)}
         </h3>
         <p className="mb-5 flex-1 text-[0.93rem] leading-[1.68] text-[#4a5568]">
-          {post.excerpt}
+          {t(post.excerpt)}
         </p>
         <span className="inline-flex items-center gap-1.5 text-[0.83rem] font-semibold text-primary transition-all group-hover:gap-2.5">
-          Read Article{" "}
+          {t("Read Article")}{" "}
           <FaArrowRight
             aria-hidden
             className="text-[0.75rem] transition-transform group-hover:translate-x-[3px]"
@@ -70,6 +76,7 @@ export function FeaturedBlogCard({
   post: PostMeta;
   excerpt: string;
 }) {
+  const t = useT();
   return (
     <Link
       href={`/${post.slug}`}
@@ -78,7 +85,7 @@ export function FeaturedBlogCard({
       <div className="relative min-h-[240px] overflow-hidden md:min-h-[360px]">
         <Image
           src={post.image}
-          alt={post.imageAlt}
+          alt={t(post.imageAlt)}
           fill
           priority
           sizes="(max-width: 900px) 100vw, 50vw"
@@ -89,11 +96,11 @@ export function FeaturedBlogCard({
       <div className="flex flex-col justify-center p-8 md:p-12">
         <PostMetaBar post={post} />
         <h2 className="heading-subsection mb-4 text-ink">
-          {post.title}
+          {t(post.title)}
         </h2>
-        <p className="mb-7 text-[0.97rem] leading-[1.72] text-[#4a5568]">{excerpt}</p>
+        <p className="mb-7 text-[0.97rem] leading-[1.72] text-[#4a5568]">{t(excerpt)}</p>
         <span className="inline-flex items-center gap-2 text-[0.88rem] font-semibold text-primary transition-all group-hover:gap-2.5">
-          Read Article{" "}
+          {t("Read Article")}{" "}
           <FaArrowRight
             aria-hidden
             className="text-[0.78rem] transition-transform group-hover:translate-x-[3px]"

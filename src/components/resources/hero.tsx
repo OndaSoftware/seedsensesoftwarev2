@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/i18n/client";
 import { HeroSearch } from "@/components/resources/search/search-provider";
 
 /**
@@ -34,6 +37,7 @@ const PLANTED_PLOTS = [
 ];
 
 export function Hero() {
+  const t = useT();
   return (
     <section
       className="relative isolate overflow-hidden bg-[linear-gradient(to_bottom,var(--brand-canvas),var(--background))]"
@@ -59,11 +63,12 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-3xl px-4 pt-16 pb-14 text-center sm:px-6 sm:pt-24 sm:pb-16">
         <h1 className="text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[3.25rem]">
-          How can we help?
+          {t("How can we help?")}
         </h1>
         <p className="mx-auto mt-4 max-w-lg text-[1.0625rem] leading-relaxed text-pretty text-muted-foreground">
-          Guides and short video walkthroughs for planning trials, running
-          evaluations, and keeping field data in sync.
+          {t(
+            "Guides and short video walkthroughs for planning trials, running evaluations, and keeping field data in sync.",
+          )}
         </p>
         <div className="mx-auto mt-9 max-w-xl">
           <HeroSearch />

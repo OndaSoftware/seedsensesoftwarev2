@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "@/i18n/link";
 import LanguageSwitcher from "@/i18n/LanguageSwitcher";
@@ -5,15 +7,17 @@ import { s3Media } from "@/lib/media";
 import { navLinks } from "@/lib/site";
 import OpenAppButton from "@/components/OpenAppButton";
 import SessionCta from "@/components/SessionCta";
+import { useT } from "@/i18n/client";
 
 export default function SiteHeader() {
+  const t = useT();
   return (
     <header className="sticky top-0 z-50 flex h-19 items-center border-b border-sage/30 bg-white/90 backdrop-blur-md">
       <div className="relative flex w-full items-center justify-between px-4 sm:px-8">
-        <Link href="/" aria-label="SeedSense home" className="transition-opacity hover:opacity-70">
+        <Link href="/" aria-label={t("SeedSense home")} className="transition-opacity hover:opacity-70">
           <Image
             src={s3Media("sslogo.png")}
-            alt="SeedSense Logo"
+            alt={t("SeedSense Logo")}
             width={134}
             height={48}
             priority
@@ -22,7 +26,7 @@ export default function SiteHeader() {
         </Link>
 
         <nav
-          aria-label="Main navigation"
+          aria-label={t("Main navigation")}
           className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block"
         >
           <ul className="flex gap-8">
@@ -32,7 +36,7 @@ export default function SiteHeader() {
                   href={link.href}
                   className="group relative text-sm font-medium tracking-wide text-moss transition-colors hover:text-primary"
                 >
-                  {link.label}
+                  {t(link.label)}
                   <span className="absolute -bottom-1 left-0 h-[1.5px] w-0 bg-primary transition-all duration-250 group-hover:w-full" />
                 </Link>
               </li>
@@ -58,7 +62,7 @@ export default function SiteHeader() {
             href="#contact"
             className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-primary-dark hover:shadow-[0_6px_20px_rgba(40,89,59,0.25)] sm:px-6 sm:py-2.5 sm:text-[0.95rem]"
           >
-            Request a Demo
+            {t("Request a Demo")}
           </a>
         </div>
       </div>

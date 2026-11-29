@@ -1,5 +1,7 @@
-import Link from "next/link";
+"use client";
 
+import { useT } from "@/i18n/client";
+import Link from "@/i18n/link";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -13,13 +15,14 @@ export type Crumb = { label: string; href?: string };
 
 /** The last crumb is always the current page and is never a link. */
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
+  const t = useT();
   return (
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
             <Link href="/resources" className="touch-target-inline">
-              Help Center
+              {t("Help Center")}
             </Link>
           </BreadcrumbLink>
         </BreadcrumbItem>

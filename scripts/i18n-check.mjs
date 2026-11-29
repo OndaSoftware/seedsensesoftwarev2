@@ -33,7 +33,7 @@ function walk(dir, out = []) {
 
 const args = process.argv.slice(2);
 const full = args.length === 0;
-const files = full ? walk(path.join(root, "src")) : args.map((a) => path.resolve(root, a));
+const files = full ? [...walk(path.join(root, "src")), ...walk(path.join(root, "content"))] : args.map((a) => path.resolve(root, a));
 
 function literal(node) {
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;

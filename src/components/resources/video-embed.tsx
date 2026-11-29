@@ -4,6 +4,8 @@ import { Play } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
+import { useT } from "@/i18n/client";
+
 /**
  * A facade in front of the YouTube player.
  *
@@ -35,6 +37,7 @@ export function VideoEmbed({
   videoTitle?: string;
   related?: boolean;
 }) {
+  const t = useT();
   const [isPlaying, setIsPlaying] = useState(false);
   // maxresdefault is missing for lower-resolution uploads; hqdefault always
   // exists, and object-cover crops its 4:3 letterboxing back to 16:9.
@@ -44,8 +47,8 @@ export function VideoEmbed({
 
   const label = videoTitle ?? title;
   const accessibleName = related
-    ? `Play related walkthrough: ${label}`
-    : `Play video walkthrough: ${label}`;
+    ? t("Play related walkthrough: {label}", { label })
+    : t("Play video walkthrough: {label}", { label });
 
   if (isPlaying) {
     return (
@@ -53,7 +56,7 @@ export function VideoEmbed({
         <iframe
           className="size-full"
           src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1`}
-          title={`${label} — video walkthrough`}
+          title={t("{label} — video walkthrough", { label })}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
         />
@@ -89,7 +92,7 @@ export function VideoEmbed({
 
       <span className="absolute right-3 bottom-3 left-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-left">
         <span className="rounded-md bg-black/70 px-2.5 py-1 text-xs font-medium text-white">
-          {related ? "Related walkthrough" : "Watch the walkthrough"}
+          {related ? t("Related walkthrough") : t("Watch the walkthrough")}
           {duration ? <span className="ml-2 opacity-75">{duration}</span> : null}
         </span>
         {related && videoTitle ? (

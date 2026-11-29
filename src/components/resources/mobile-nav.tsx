@@ -1,7 +1,6 @@
 "use client";
 
 import { ExternalLink, Menu, Mail } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 
 import { SidebarNav } from "@/components/resources/sidebar-nav";
@@ -14,6 +13,8 @@ import {
   SheetTrigger,
 } from "@/components/resources/ui/sheet";
 import type { CategoryWithArticles } from "@/lib/resources/content";
+import { useT } from "@/i18n/client";
+import Link from "@/i18n/link";
 import { OPEN_APP_URL } from "@/lib/resources/site";
 
 export function MobileNav({
@@ -21,6 +22,7 @@ export function MobileNav({
 }: {
   categories: CategoryWithArticles[];
 }) {
+  const t = useT();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -29,7 +31,7 @@ export function MobileNav({
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Open help topics"
+          aria-label={t("Open help topics")}
           className="touch-target-icon lg:hidden"
         >
           <Menu className="size-4" />
@@ -38,7 +40,7 @@ export function MobileNav({
 
       <SheetContent side="left" className="w-80 overflow-y-auto p-0">
         <SheetHeader className="border-b border-border">
-          <SheetTitle>Help topics</SheetTitle>
+          <SheetTitle>{t("Help topics")}</SheetTitle>
         </SheetHeader>
 
         <div className="p-4">
@@ -60,14 +62,14 @@ export function MobileNav({
             className="touch-target flex items-center gap-2.5 rounded-lg px-2 py-2 text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <Mail className="size-4 shrink-0" aria-hidden />
-            Contact support
+            {t("Contact support")}
           </Link>
           <a
             href={OPEN_APP_URL}
             className="touch-target flex items-center gap-2.5 rounded-lg px-2 py-2 text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <ExternalLink className="size-4 shrink-0" aria-hidden />
-            Open app
+            {t("Open app")}
           </a>
         </div>
       </SheetContent>

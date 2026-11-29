@@ -1,6 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Image from "next/image";
+import { useT } from "@/i18n/client";
 import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
 import { s3Media } from "@/lib/media";
@@ -24,7 +26,19 @@ function SectionLabel({
   );
 }
 
+const ondaLink = (c: ReactNode) => (
+  <a
+    href={site.ondaUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+  >
+    {c}
+  </a>
+);
+
 export default function AboutPage() {
+  const t = useT();
   return (
     <>
       <section className="relative overflow-hidden bg-cream px-6 pt-24 pb-16 text-center sm:px-8 sm:pt-28 sm:pb-20">
@@ -36,19 +50,12 @@ export default function AboutPage() {
           <div className="mb-8 inline-flex items-center gap-3.5 text-[0.68rem] font-semibold tracking-[0.24em] text-primary uppercase before:inline-block before:h-px before:w-8 before:bg-primary/40 before:content-[''] after:inline-block after:h-px after:w-8 after:bg-primary/40 after:content-['']">
             Onda Software
           </div>
-          <h1 className="heading-display mb-6 text-ink">Who We Are</h1>
+          <h1 className="heading-display mb-6 text-ink">{t("Who We Are")}</h1>
           <p className="mx-auto max-w-[540px] text-[clamp(1.05rem,2vw,1.2rem)] leading-[1.75] font-light text-fern">
-            SeedSense is part of{" "}
-            <a
-              href={site.ondaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
-            >
-              Onda Software
-            </a>
-            , built to solve a problem seed companies have lived with for
-            decades.
+            {t.rich(
+              "SeedSense is part of <onda>Onda Software</onda>, built to solve a problem seed companies have lived with for decades.",
+              { onda: ondaLink },
+            )}
           </p>
         </div>
       </section>
@@ -59,9 +66,9 @@ export default function AboutPage() {
           className="pointer-events-none absolute top-1/2 left-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(102,187,106,0.06)_0%,transparent_70%)]"
         />
         <Reveal className="relative z-10 mx-auto max-w-[820px]">
-          <SectionLabel dark>Our Mission</SectionLabel>
+          <SectionLabel dark>{t("Our Mission")}</SectionLabel>
           <h2 className="heading-section mt-6 text-white">
-            Simplifying seed trialing for smarter business decisions.
+            {t("Simplifying seed trialing for smarter business decisions.")}
           </h2>
         </Reveal>
       </section>
@@ -70,43 +77,33 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-20">
           <div>
             <Reveal>
-              <SectionLabel>The Founders</SectionLabel>
+              <SectionLabel>{t("The Founders")}</SectionLabel>
             </Reveal>
             <Reveal delay={1}>
               <h2 className="heading-section mt-3 mb-6 text-forest">
-                Seed industry know-how. Software craft.
+                {t("Seed industry know-how. Software craft.")}
               </h2>
             </Reveal>
             <Reveal delay={2}>
               <p className="mb-5 text-[1.05rem] leading-[1.82] text-[#5e6e60]">
-                SeedSense was founded by two friends who kept hearing the same
-                frustration from seed companies: trial data scattered across
-                spreadsheets, emails, and notebooks, with no single source of
-                truth.
+                {t(
+                  "SeedSense was founded by two friends who kept hearing the same frustration from seed companies: trial data scattered across spreadsheets, emails, and notebooks, with no single source of truth.",
+                )}
               </p>
             </Reveal>
             <Reveal delay={3}>
               <p className="mb-5 text-[1.05rem] leading-[1.82] text-[#5e6e60]">
-                One founder comes from the software industry. The other spent
-                years in product development and sales at seed companies. That
-                mix is the point — the product is built by people who know both
-                the code and the field.
+                {t(
+                  "One founder comes from the software industry. The other spent years in product development and sales at seed companies. That mix is the point — the product is built by people who know both the code and the field.",
+                )}
               </p>
             </Reveal>
             <Reveal delay={4}>
               <p className="text-[1.05rem] leading-[1.82] text-[#5e6e60]">
-                SeedSense is part of{" "}
-                <a
-                  href={site.ondaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
-                >
-                  Onda Software
-                </a>
-                , a company focused on solving niche problems with practical
-                tools — not generic software that asks the industry to change
-                how it works.
+                {t.rich(
+                  "SeedSense is part of <onda>Onda Software</onda>, a company focused on solving niche problems with practical tools — not generic software that asks the industry to change how it works.",
+                  { onda: ondaLink },
+                )}
               </p>
             </Reveal>
           </div>
@@ -114,7 +111,7 @@ export default function AboutPage() {
             <div className="relative">
               <Image
                 src={s3Media("pic02new.jpg")}
-                alt="Onda Software Team"
+                alt={t("Onda Software Team")}
                 width={612}
                 height={408}
                 className="w-full rounded-[22px] shadow-[0_40px_80px_rgba(8,15,10,0.2)]"
@@ -124,7 +121,7 @@ export default function AboutPage() {
                   100%
                 </span>
                 <span className="mt-1.5 block text-[0.72rem] tracking-[0.12em] text-white/50 uppercase">
-                  Industry Focused
+                  {t("Industry Focused")}
                 </span>
               </div>
             </div>
