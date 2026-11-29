@@ -1,5 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
+import LanguageSwitcher from "@/i18n/LanguageSwitcher";
 import { s3Media } from "@/lib/media";
 import { navLinks } from "@/lib/site";
 import OpenAppButton from "@/components/OpenAppButton";
@@ -47,6 +48,12 @@ export default function SiteHeader() {
           */}
           <OpenAppButton className="rounded-full border-[1.5px] border-primary/30 px-3 py-2 text-sm font-semibold text-primary transition-all hover:border-primary hover:bg-primary/5 sm:px-5 sm:py-2.5 sm:text-[0.95rem] app:hidden" />
           <SessionCta className="hidden rounded-full border-[1.5px] border-primary/30 px-6 py-2.5 text-[0.95rem] font-semibold text-primary transition-all hover:border-primary hover:bg-primary/5 app:inline-block" />
+          <LanguageSwitcher
+            buttonClassName="flex size-9 items-center justify-center rounded-full text-moss transition-colors hover:bg-primary/5 hover:text-primary sm:size-10"
+            menuClassName="overflow-hidden rounded-xl border border-sage/40 bg-white py-1 shadow-[0_12px_32px_rgba(8,15,10,0.14)]"
+            itemClassName="px-4 py-2.5 text-sm text-moss transition-colors hover:bg-primary/5"
+            activeItemClassName="font-semibold text-primary"
+          />
           <a
             href="#contact"
             className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition-all hover:-translate-y-px hover:bg-primary-dark hover:shadow-[0_6px_20px_rgba(40,89,59,0.25)] sm:px-6 sm:py-2.5 sm:text-[0.95rem]"

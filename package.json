@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "jest",
-    "test:watch": "jest --watch"
+    "test:watch": "jest --watch",
+    "i18n:check": "node scripts/i18n-check.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
