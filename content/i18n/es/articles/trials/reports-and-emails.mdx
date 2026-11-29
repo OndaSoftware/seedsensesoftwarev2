@@ -1,0 +1,139 @@
+---
+title: Exportar y enviar por correo los informes del ensayo
+description: Cómo generar el mapa del ensayo y el informe de evaluaciones en PDF, enviarlos por correo a agricultores, proveedores y equipos, y qué puede ver cada destinatario.
+order: 6
+popular: true
+videoPending: true
+updated: "2026-09-01"
+keywords: ["informe", "pdf", "correo", "mapa del ensayo", "evaluaciones", "exportar", "enviar", "proveedor", "reporte"]
+---
+
+Cada ensayo puede generar dos PDF y enviarlos por correo sin que tengas que
+descargar nada antes.
+
+En el **móvil** están al final de la pantalla de detalle del ensayo. En la
+**web** están en el menú **Acciones** del ensayo. Son los mismos dos informes en
+ambos casos.
+
+## Los dos informes
+
+**Mapa del ensayo** es el diseño de las parcelas: la imagen del mapa con el
+agricultor, el cultivo, la zona, la fecha de siembra, la fecha de cosecha y el
+tipo de producto químico del ensayo impresos a su lado. Es la hoja que le
+entregas a quien recorre el campo, y la mayor parte de la industria ya sabe cómo
+se ve una.
+
+**Informe de evaluaciones** es la puntuación: cada variedad evaluada con sus
+características y atributos de característica, puntuación, ventajas,
+desventajas, conclusión y fotos. Las variedades testigo se marcan con `(CH)` y
+las de campo con `(FV)`, para que quien lee vea contra qué se midió todo.
+
+## Descargar un PDF
+
+<Steps>
+  <Step title="Abre el ensayo">
+    En el móvil, desplázate hasta el final; en la web, abre **Acciones**.
+  </Step>
+  <Step title="Elige Generar mapa del ensayo o Generar informe de evaluaciones">
+    El PDF se genera en el servidor, así que necesitas conexión: sin señal, la
+    app te lo avisa en lugar de producir un archivo vacío.
+  </Step>
+  <Step title="Dale un momento">
+    Ambos tardan unos segundos en generarse. Cuando termina, puedes abrirlo y,
+    desde ahí, verlo, descargarlo o imprimirlo.
+  </Step>
+</Steps>
+
+Marcar antes el ensayo como completado es una buena práctica, no un requisito:
+puedes generar cualquiera de los informes en cualquier momento.
+
+## Enviar un informe por correo
+
+**Enviar correos** envía los mismos dos informes como un enlace. Los
+destinatarios abren el enlace para verlo, descargarlo o imprimirlo; no llega
+nada como archivo adjunto.
+
+<Steps>
+  <Step title="Elige el tipo de correo">
+    Mapa del ensayo o Informe de evaluaciones: uno por envío.
+  </Step>
+  <Step title="Elige los destinatarios">
+    Evaluador, Agricultor, Representantes de proveedores y Equipos. Los
+    representantes de proveedores y los equipos se expanden para que puedas
+    marcar proveedores o equipos individuales en lugar de todos.
+  </Step>
+  <Step title="Decide sobre CC al evaluador">
+    Déjalo activado. Las organizaciones grandes tienen filtros de correo que
+    descartan estos mensajes sin avisar, y una copia en tu propia bandeja de
+    entrada es la forma de saber que el envío funcionó.
+  </Step>
+  <Step title="Envía">
+    Necesitas un tipo de correo y al menos un destinatario para que el botón
+    Enviar haga algo.
+  </Step>
+</Steps>
+
+## Los proveedores solo ven su propio material
+
+Esto es lo más importante de esta página.
+
+**Un representante de proveedor recibe una versión del informe que contiene sus
+propias variedades, más la variedad de campo y la variedad testigo, y nada
+más.** Las entradas de sus competidores se eliminan antes de generar el PDF.
+
+Así, un ensayo con diez entradas de Sakata, dos de Enza y un testigo produce un
+informe de Sakata con once filas y un informe de Enza con tres. Cada proveedor ve
+lo que necesita para juzgar su propio material frente al estándar, y no puede ver
+lo que cualquier otro puso en el terreno.
+
+<Callout variant="note">
+  El filtrado se hace por destinatario, así que un solo envío a "todos los
+  proveedores" produce un informe correctamente recortado para cada uno. No
+  tienes que hacer el envío una vez por proveedor.
+</Callout>
+
+## Los equipos lo ven todo
+
+Los equipos son el caso opuesto. Quien esté en un equipo, interno o externo,
+recibe la **copia interna completa**, sin editar y sin que se omita nada.
+
+Para eso sirven los equipos: un equipo de ventas, un equipo de mejoramiento
+genético, desarrollo de productos de la Costa Oeste, todo el equipo de DP.
+Configúralos en [Configuración de datos](/data-and-sync/data-settings) y se
+convierten en un grupo de destinatarios que puedes marcar.
+
+Como un equipo puede incluir direcciones externas y aun así recibe el informe sin
+censurar, revisa quién está en un equipo antes de usarlo para un envío.
+
+## De dónde sale la dirección de cada destinatario
+
+Que falte una dirección es el motivo habitual por el que un correo no llega.
+
+| Destinatario | Dirección que se usa |
+| --- | --- |
+| Evaluador | El correo de tu propia cuenta |
+| Agricultor | Todas las direcciones en Configuración de datos → Correos del agricultor para el agricultor del ensayo |
+| Representantes de proveedores | Representantes de los proveedores cuyas variedades están en este ensayo |
+| Equipos | Miembros activos de los equipos que marcaste |
+
+Los representantes de proveedores se filtran todavía más: un representante se
+incluye solo si está marcado para todas las áreas o asignado al área de este
+ensayo en **Áreas de representantes de proveedores**. Un representante que cubre
+otra área no recibirá correos sobre este ensayo, lo que normalmente es lo que
+quieres y de vez en cuando una sorpresa.
+
+<Callout variant="warning">
+  "Error when sending email. Please verify that valid email addresses are
+  defined on Data Settings" significa que los destinatarios que elegiste no
+  corresponden a ninguna dirección. Revisa
+  [Agricultores, proveedores y representantes](/data-and-sync/farmers-suppliers-and-reps)
+  antes de dar por hecho que el envío falló.
+</Callout>
+
+## Exportar muchos ensayos a la vez
+
+Los informes anteriores cubren un solo ensayo. Para exportar varios ensayos, usa
+**Exportar catálogo** en el [catálogo de ensayos](/trials/the-trial-catalog)
+(CSV) o en el [catálogo de evaluaciones](/evaluations/the-evaluation-catalog)
+(CSV o PDF). Ambos exportan exactamente lo que seleccionan tus filtros actuales,
+y ambos están disponibles solo en la web.

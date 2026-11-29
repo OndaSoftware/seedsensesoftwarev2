@@ -8,13 +8,24 @@ import { z } from "zod";
 import {
   categories,
   categorySlugs,
-  getCategory,
+  getCategory as getEnglishCategory,
   type Category,
 } from "@content/categories";
+
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getT } from "@/i18n/server";
 
 /**
  * Reads `content/articles/<category>/<slug>.mdx` into a validated, ordered
  * registry.
+ *
+ * Localization: a translated article lives at
+ * `content/i18n/<locale>/articles/<category>/<slug>.mdx` with the same
+ * frontmatter schema. Every English article exists in every locale — when no
+ * translation is present the English one is served (same slug, category and
+ * href), so the help center never has holes. Article `href`s are always
+ * locale-less (`/resources/<category>/<slug>`); the locale prefix is added at
+ * render time (`@/i18n/link`, `localizeHref`, `toResourcesHref(href, locale)`).
  *
  * Design note: every problem found while loading is collected and thrown as a
  * single aggregated error. Failing on the first bad file means fixing content
@@ -22,6 +33,10 @@ import {
  */
 
 const ARTICLES_DIR = path.join(process.cwd(), "content", "articles");
+/** `content/i18n/<locale>/articles` */
+export function translatedArticlesDir(locale: Locale): string {
+  return path.join(process.cwd(), "content", "i18n", locale, "articles");
+}
 const ARTICLE_EXTENSIONS = [".mdx", ".md"];
 
 /**
@@ -86,6 +101,8 @@ export type Heading = {
 };
 
 export type Article = Frontmatter & {
+  /** Language the title/description/body are actually written in. */
+  contentLocale: Locale;
   slug: string;
   categorySlug: string;
   href: string;
@@ -161,14 +178,15 @@ function articleFilesIn(dir: string): string[] {
     .map((entry) => entry.name);
 }
 
-/** Exported so tests can point it at a fixture directory. */
-export function loadArticlesFrom(articlesDir: string): Article[] {
-  const problems: string[] = [];
+/** Reads one articles/ tree, appending every problem found to `problems`. */
+function readArticleTree(
+  articlesDir: string,
+  contentLocale: Locale,
+  problems: string[],
+): Article[] {
   const articles: Article[] = [];
-
-  if (!fs.existsSync(articlesDir)) {
-    throw new Error(`Help center content directory not found: ${articlesDir}`);
-  }
+  const label =
+    contentLocale === defaultLocale ? "articles" : `i18n/${contentLocale}/articles`;
 
   const folders = fs
     .readdirSync(articlesDir, { withFileTypes: true })
@@ -178,7 +196,7 @@ export function loadArticlesFrom(articlesDir: string): Article[] {
   for (const folder of folders) {
     if (!categorySlugs.includes(folder)) {
       problems.push(
-        `articles/${folder}/ is not a registered category. ` +
+        `${label}/${folder}/ is not a registered category. ` +
           `Add it to content/categories.ts or move the articles.`,
       );
       continue;
@@ -187,7 +205,7 @@ export function loadArticlesFrom(articlesDir: string): Article[] {
     const seenSlugs = new Map<string, string>();
 
     for (const file of articleFilesIn(path.join(articlesDir, folder))) {
-      const relativePath = `articles/${folder}/${file}`;
+      const relativePath = `${label}/${folder}/${file}`;
       const slug = path.basename(file, path.extname(file));
 
       const previous = seenSlugs.get(slug);
@@ -213,6 +231,7 @@ export function loadArticlesFrom(articlesDir: string): Article[] {
 
       articles.push({
         ...parsed.data,
+        contentLocale,
         slug,
         categorySlug: folder,
         href: `/resources/${folder}/${slug}`,
@@ -223,6 +242,10 @@ export function loadArticlesFrom(articlesDir: string): Article[] {
     }
   }
 
+  return articles;
+}
+
+function throwIfProblems(problems: string[]): void {
   if (problems.length > 0) {
     throw new Error(
       `Invalid help center content (${problems.length} problem${
@@ -230,8 +253,76 @@ export function loadArticlesFrom(articlesDir: string): Article[] {
       }):\n` + problems.map((problem) => `  • ${problem}`).join("\n"),
     );
   }
+}
 
+/** Exported so tests can point it at a fixture directory. */
+export function loadArticlesFrom(articlesDir: string): Article[] {
+  if (!fs.existsSync(articlesDir)) {
+    throw new Error(`Help center content directory not found: ${articlesDir}`);
+  }
+  const problems: string[] = [];
+  const articles = readArticleTree(articlesDir, defaultLocale, problems);
+  throwIfProblems(problems);
   return sortArticles(articles);
+}
+
+/**
+ * English articles with each one replaced by its translation from
+ * `translatedDir` when present. Exported so tests can use fixture directories.
+ *
+ * The translation supplies the words — title, description, keywords,
+ * videoTitle, updated, body (and so headings and reading time). Everything that
+ * shapes navigation or the video slot — order, featured, popular, youtubeId,
+ * videoPending, videoDuration, videoRelated — always comes from the English
+ * file, so every locale has the same structure even if a translator's copy of
+ * the frontmatter drifts. A translation without an English original is an
+ * error: it would have no URL in the English tree.
+ */
+export function loadLocalizedArticlesFrom(
+  englishDir: string,
+  translatedDir: string,
+  locale: Locale,
+): Article[] {
+  const english = loadArticlesFrom(englishDir);
+  if (locale === defaultLocale || !fs.existsSync(translatedDir)) return english;
+
+  const problems: string[] = [];
+  const translated = new Map(
+    readArticleTree(translatedDir, locale, problems).map((article) => [
+      article.href,
+      article,
+    ]),
+  );
+  const englishHrefs = new Set(english.map((article) => article.href));
+  for (const href of translated.keys()) {
+    if (!englishHrefs.has(href)) {
+      problems.push(
+        `i18n/${locale}${href.replace(/^\/resources/, "/articles")} has no English original ` +
+          `in content/articles — translations must use the English slug and category.`,
+      );
+    }
+  }
+  throwIfProblems(problems);
+
+  return sortArticles(
+    english.map((original) => {
+      const translation = translated.get(original.href);
+      if (!translation) return original;
+      return {
+        ...translation,
+        order: original.order,
+        featured: original.featured,
+        popular: original.popular,
+        youtubeId: original.youtubeId,
+        videoPending: original.videoPending,
+        videoDuration: original.videoDuration,
+        videoRelated: original.videoRelated,
+        videoTitle: original.youtubeId
+          ? (translation.videoTitle ?? original.videoTitle)
+          : undefined,
+      };
+    }),
+  );
 }
 
 export function sortArticles(articles: Article[]): Article[] {
@@ -241,23 +332,49 @@ export function sortArticles(articles: Article[]): Article[] {
 }
 
 /**
- * Cached in production only. In dev the registry is rebuilt each request so a
- * newly added .mdx file shows up without restarting the server.
+ * Cached per locale in production only. In dev the registry is rebuilt each
+ * request so a newly added .mdx file shows up without restarting the server.
  */
-let cachedArticles: Article[] | null = null;
+const cachedArticles = new Map<Locale, Article[]>();
 
-export function getAllArticles(): Article[] {
-  if (process.env.NODE_ENV === "production" && cachedArticles) {
-    return cachedArticles;
-  }
-  cachedArticles = loadArticlesFrom(ARTICLES_DIR);
-  return cachedArticles;
+export function getAllArticles(locale: Locale = defaultLocale): Article[] {
+  const cached = cachedArticles.get(locale);
+  if (process.env.NODE_ENV === "production" && cached) return cached;
+
+  const articles =
+    locale === defaultLocale
+      ? loadArticlesFrom(ARTICLES_DIR)
+      : loadLocalizedArticlesFrom(ARTICLES_DIR, translatedArticlesDir(locale), locale);
+  cachedArticles.set(locale, articles);
+  return articles;
+}
+
+/* ── categories ──────────────────────────────────────────────────────────── */
+
+/** `content/categories.ts` with title/description translated into `locale`. */
+export function getLocalizedCategories(locale: Locale = defaultLocale): Category[] {
+  const t = getT(locale);
+  return categories.map((category) => ({
+    ...category,
+    title: t(category.title),
+    description: t(category.description),
+  }));
+}
+
+export function getCategory(
+  slug: string,
+  locale: Locale = defaultLocale,
+): Category | undefined {
+  return getLocalizedCategories(locale).find((category) => category.slug === slug);
 }
 
 /* ── queries ─────────────────────────────────────────────────────────────── */
 
-export function getArticlesInCategory(categorySlug: string): Article[] {
-  return getAllArticles().filter(
+export function getArticlesInCategory(
+  categorySlug: string,
+  locale: Locale = defaultLocale,
+): Article[] {
+  return getAllArticles(locale).filter(
     (article) => article.categorySlug === categorySlug,
   );
 }
@@ -265,24 +382,27 @@ export function getArticlesInCategory(categorySlug: string): Article[] {
 export function getArticle(
   categorySlug: string,
   slug: string,
+  locale: Locale = defaultLocale,
 ): Article | undefined {
-  return getAllArticles().find(
+  return getAllArticles(locale).find(
     (article) =>
       article.categorySlug === categorySlug && article.slug === slug,
   );
 }
 
-export function getFeaturedArticles(): Article[] {
-  return getAllArticles().filter((article) => article.featured);
+export function getFeaturedArticles(locale: Locale = defaultLocale): Article[] {
+  return getAllArticles(locale).filter((article) => article.featured);
 }
 
-export function getPopularArticles(): Article[] {
-  return getAllArticles().filter((article) => article.popular);
+export function getPopularArticles(locale: Locale = defaultLocale): Article[] {
+  return getAllArticles(locale).filter((article) => article.popular);
 }
 
-export function getCategoriesWithArticles(): CategoryWithArticles[] {
-  const all = getAllArticles();
-  return categories.map((category) => {
+export function getCategoriesWithArticles(
+  locale: Locale = defaultLocale,
+): CategoryWithArticles[] {
+  const all = getAllArticles(locale);
+  return getLocalizedCategories(locale).map((category) => {
     const inCategory = all.filter(
       (article) => article.categorySlug === category.slug,
     );
@@ -298,8 +418,9 @@ export function getCategoriesWithArticles(): CategoryWithArticles[] {
 export function getAdjacentArticles(
   categorySlug: string,
   slug: string,
+  locale: Locale = defaultLocale,
 ): { previous: Article | null; next: Article | null } {
-  const inCategory = getArticlesInCategory(categorySlug);
+  const inCategory = getArticlesInCategory(categorySlug, locale);
   const index = inCategory.findIndex((article) => article.slug === slug);
   if (index === -1) return { previous: null, next: null };
   return {
@@ -308,12 +429,20 @@ export function getAdjacentArticles(
   };
 }
 
-export function getAllArticleParams(): { category: string; slug: string }[] {
-  return getAllArticles().map((article) => ({
+/**
+ * Route params for every article. Slugs and categories are identical in every
+ * locale (English is the fallback), so this is locale-independent — the
+ * `locale` argument exists for symmetry with the other helpers.
+ */
+export function getAllArticleParams(
+  locale: Locale = defaultLocale,
+): { category: string; slug: string }[] {
+  return getAllArticles(locale).map((article) => ({
     category: article.categorySlug,
     slug: article.slug,
   }));
 }
 
-export { categories, getCategory };
+/** English category registry (untranslated msgids) — for route params. */
+export { categories, getEnglishCategory };
 export type { Category };

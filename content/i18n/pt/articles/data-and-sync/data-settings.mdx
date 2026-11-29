@@ -1,0 +1,114 @@
+---
+title: Gerenciar as configurações de dados
+description: Os seis grupos de dados de referência com os quais todo ensaio é construído e a ordem em que precisam ser criados.
+order: 4
+youtubeId: jPPzqS8VgT0
+videoDuration: "8:38"
+videoTitle: "Data Settings and Adding in New Varieties"
+updated: "2026-09-01"
+keywords: ["configurações de dados", "dados de referência", "configuração inicial", "administração", "culturas", "zonas"]
+---
+
+**Configurações de dados** reúne tudo de que um ensaio é composto. Nada aqui é
+trabalho de campo: são as listas das quais o formulário do ensaio, o formulário
+de avaliação e os destinatários dos e-mails dependem. Acerte isso uma vez e o
+resto da safra será só escolher opções em listas suspensas.
+
+É também por isso que o app funciona em um campo sem sinal. Cada uma dessas
+listas fica salva no dispositivo, então o formulário do ensaio e o de avaliação
+podem ser preenchidos com dados locais, sem esperar por uma rede que não existe.
+O detalhe desta seção é o que garante isso.
+
+Você a encontra no fim da barra lateral na web e em **Início** no celular: barra
+lateral, início e depois Configurações de dados, abaixo do mapa.
+
+<Callout variant="note">
+  A maioria das pessoas nunca precisa abri-la. Geralmente quem a mantém é um
+  administrador, ou quem trabalha mais de perto conosco na configuração. A
+  exceção são as **Variedades**, que quase todo mundo usa; veja
+  [Adicionar uma variedade](/varieties/add-a-variety).
+</Callout>
+
+Há uma caixa de busca no topo da página; com dezoito opções, costuma ser mais
+rápido do que percorrê-las uma a uma.
+
+## Os seis grupos
+
+### Gestão de culturas
+
+As **Culturas** são o nível mais alto. As **Classificações de cultura** ficam
+dentro de uma cultura e as **Variedades** dentro de uma classificação, e é assim
+que uma variedade sabe a qual cultura pertence sem que você a defina
+diretamente. Veja
+[Importar variedades em massa](/varieties/bulk-add-varieties).
+
+### Gestão de agricultores
+
+Os **Agricultores** são os produtores em cujas terras você faz ensaios. Os
+**E-mails de agricultores** são os endereços que recebem os relatórios de
+ensaio: um agricultor pode ter vários, e um sem nenhum é simplesmente ignorado
+quando você envia um relatório por e-mail.
+
+### Dados geográficos
+
+Cinco níveis, cada um aninhado no anterior:
+
+**Costas → Regiões → Estados → Áreas → Zonas**
+
+Um ensaio é posicionado em uma **zona** e depois recebe o nome da fazenda e do
+campo como texto livre. Por isso a zona precisa existir antes do ensaio, e criá-la
+exige que a área, o estado, a região e a costa acima dela já existam.
+
+### Gestão de fornecedores
+
+Os **Fornecedores** fornecem as variedades que você testa. Os **Representantes
+de fornecedores** são as pessoas desses fornecedores, e as **Áreas dos
+representantes de fornecedores** controlam quais áreas cada representante cobre.
+Esta última decide quem realmente recebe um relatório de ensaio; veja
+[Exportar e enviar relatórios de ensaio por e-mail](/trials/reports-and-emails).
+
+### Gestão de características
+
+As **Características** são o que os avaliadores pontuam e as **Opções de
+característica** são as respostas que cada uma aceita. Depois as características
+são associadas às culturas, de modo que o formulário de avaliação mostre apenas
+o que é relevante para o que foi plantado.
+
+### Gestão de equipes
+
+As **Equipes** agrupam pessoas e os **Membros da equipe** são as pessoas que
+fazem parte delas. As equipes são uma opção de destinatário ao enviar
+relatórios por e-mail, então vale configurá-las mesmo em uma organização
+pequena.
+
+## A ordem para construir
+
+<Steps>
+  <Step title="Geografia, de cima para baixo">
+    Costas, depois regiões, depois estados, depois áreas e depois zonas.
+  </Step>
+  <Step title="Culturas e depois classificações">
+    Não é possível adicionar variedades até que exista uma classificação para a
+    cultura delas.
+  </Step>
+  <Step title="Fornecedores, depois representantes e depois áreas dos representantes">
+    As áreas dos representantes dependem de que tanto os representantes quanto
+    as áreas existam.
+  </Step>
+  <Step title="Agricultores e depois e-mails de agricultores">
+    Um e-mail precisa estar vinculado a um agricultor.
+  </Step>
+  <Step title="Características, depois opções de característica e depois características da cultura">
+    Associar características a uma cultura é a etapa que as pessoas esquecem, e
+    é o motivo de um formulário de avaliação aparecer vazio.
+  </Step>
+  <Step title="Variedades por último">
+    Elas precisam que uma classificação e um fornecedor já existam.
+  </Step>
+</Steps>
+
+<Callout variant="tip">
+  Configurações de dados também está na barra inferior do app para celular, então
+  uma correção pode ser feita no campo, sem esperar até você voltar para a
+  mesa.
+</Callout>

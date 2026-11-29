@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { useT } from "@/i18n/client";
 import type { Heading } from "@/lib/resources/content";
 import { cn } from "@/lib/resources/utils";
 
@@ -13,6 +14,7 @@ import { cn } from "@/lib/resources/utils";
  * rehype-slug uses when rendering the MDX — so the anchors always line up.
  */
 export function TableOfContents({ headings }: { headings: Heading[] }) {
+  const t = useT();
   const [activeId, setActiveId] = useState<string | null>(
     headings[0]?.id ?? null,
   );
@@ -47,8 +49,8 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
   if (headings.length < 2) return null;
 
   return (
-    <nav aria-label="On this page" className="text-sm">
-      <p className="mb-3 font-semibold">On this page</p>
+    <nav aria-label={t("On this page")} className="text-sm">
+      <p className="mb-3 font-semibold">{t("On this page")}</p>
       <ul className="flex flex-col gap-1 border-l border-border">
         {headings.map((heading) => (
           <li key={heading.id}>

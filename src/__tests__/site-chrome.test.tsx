@@ -1,4 +1,9 @@
 import { render, screen } from "@testing-library/react";
+
+jest.mock("next/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({ push: jest.fn() }),
+}));
 import ContactCta from "@/components/ContactCta";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";

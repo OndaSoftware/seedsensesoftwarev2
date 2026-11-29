@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/i18n/client";
 import { site } from "@/lib/site";
 
 /**
@@ -18,14 +21,15 @@ import { site } from "@/lib/site";
  */
 export default function OpenAppButton({
   className = "",
-  label = "Open App",
+  label,
 }: {
   className?: string;
   label?: string;
 }) {
+  const t = useT();
   return (
     <a href={site.openAppUrl} className={`whitespace-nowrap ${className}`}>
-      {label}
+      {label ?? t("Open App")}
     </a>
   );
 }

@@ -3,9 +3,11 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
+import { useT } from "@/i18n/client";
 import { Button } from "@/components/resources/ui/button";
 
 export function ThemeToggle() {
+  const t = useT();
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
@@ -13,7 +15,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       className="touch-target-icon"
-      aria-label="Toggle light or dark theme"
+      aria-label={t("Toggle light or dark theme")}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       {/*

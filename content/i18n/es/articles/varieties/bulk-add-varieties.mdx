@@ -1,0 +1,98 @@
+---
+title: Importar variedades en bloque
+description: Cómo agregar a Configuración de datos las variedades de toda una temporada desde un CSV, y cómo leer el informe de errores cuando se rechazan filas.
+order: 2
+popular: true
+youtubeId: jPPzqS8VgT0
+videoDuration: "8:38"
+videoTitle: "Data Settings and Adding in New Varieties"
+videoRelated: true
+updated: "2026-09-01"
+keywords: ["en bloque", "importar", "csv", "cargar", "muchas variedades", "plantilla", "carga masiva"]
+---
+
+Ve a **Configuración de datos → Variedades** y elige **Carga masiva**. El cuadro
+de diálogo te guía en tres pasos, y los dos primeros son descargas.
+
+<Steps>
+  <Step title="Descarga la plantilla CSV">
+    Muestra el formato correcto y las columnas obligatorias.
+  </Step>
+  <Step title="Descarga tus datos actuales">
+    La misma plantilla rellena con lo que ya hay en el sistema. Úsala para copiar
+    la escritura exacta de proveedores y clasificaciones en lugar de adivinarla.
+  </Step>
+  <Step title="Sube tu CSV terminado">
+    Elige el archivo y se ejecuta la importación.
+  </Step>
+</Steps>
+
+## Cuándo vale la pena la carga masiva
+
+Las tres columnas que deben coincidir son el problema: cada tipo de variedad,
+proveedor y clasificación del archivo tiene que estar escrito exactamente como
+está en el sistema. Por eso la importación vale la pena cuando cargas **muchas
+variedades que comparten proveedor y clasificación**, por ejemplo el material
+comercial de una temporada de una sola casa, porque entonces llenas esas
+columnas una vez y copias hacia abajo.
+
+Para cinco variedades de cuatro proveedores, agregarlas una por una es más
+rápido que lograr la escritura correcta en una hoja de cálculo.
+
+## Las cuatro columnas
+
+| Columna | Debe coincidir con |
+| --- | --- |
+| Nombre de la variedad | Nada, pero debe ser único en tu organización |
+| Tipo de variedad | Uno de los ocho tipos de abajo |
+| Clasificación | Una clasificación de cultivo existente |
+| Proveedor | Un proveedor existente |
+
+Los tipos de variedad válidos son Comercial, Descartada, Precomercial,
+Tamizaje, Ubicación, Investigación, Experimental e Investigación avanzada. La
+comparación no distingue mayúsculas de minúsculas, así que `commercial` se
+acepta.
+
+No hay columna de cultivo. Una variedad obtiene su cultivo de su clasificación,
+por eso la clasificación tiene que existir primero; consulta
+[Administrar la configuración de datos](/data-and-sync/data-settings).
+
+## Qué pasa con las filas con errores
+
+Las filas se validan una por una, así que una fila errónea no detiene la
+importación. Recibes un recuento de ambos resultados: *"Successfully uploaded 42
+varieties, but failed to upload 3 varieties."*
+
+En la web, **Download Details (CSV)** te devuelve las filas fallidas con una
+columna `Error` que explica cada una. Las cuatro habituales:
+
+- `Variety name "X" already exists` — ya está en el catálogo
+- `Invalid variety type: "x"` — no es uno de los ocho
+- `Classification "X" not found` — créala primero en Clasificaciones de cultivo
+- `Supplier "X" not found` — créalo primero en Proveedores
+
+Corrige ese archivo y vuelve a subirlo; las filas que se cargaron bien la primera
+vez ya están dentro y se rechazarán como duplicadas si las reenvías.
+
+<Callout variant="warning">
+  Los nombres duplicados se rechazan en la importación, y eso es una ventaja. Dos
+  grafías de la misma variedad son muy difíciles de desenredar cuando ya hay
+  evaluaciones asociadas a ambas.
+</Callout>
+
+<Callout variant="tip">
+  Mantén los números de mejorador en la columna Nombre de la variedad junto a los
+  nombres comerciales (`Ruby Red (BP123)`) para que ambos sigan siendo
+  buscables. Consulta [Agregar una variedad](/varieties/add-a-variety) para ver
+  por qué importa.
+</Callout>
+
+Si un archivo se te resiste, envíanoslo. Preferimos ayudarte a cargar
+correctamente las variedades de una temporada antes que verte corregir fila por
+fila: [contacta a soporte](/contact).
+
+## Agregar a un ensayo en su lugar
+
+Esta página trata sobre el catálogo compartido. Poner variedades en un ensayo
+específico es otra pantalla; consulta
+[Asignar variedades a un ensayo](/trials/assign-varieties-to-a-trial).

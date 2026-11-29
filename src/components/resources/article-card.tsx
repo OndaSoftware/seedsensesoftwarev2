@@ -1,6 +1,9 @@
-import { ArrowUpRight, PlayCircle } from "lucide-react";
-import Link from "next/link";
+"use client";
 
+import { ArrowUpRight, PlayCircle } from "lucide-react";
+
+import { useT } from "@/i18n/client";
+import Link from "@/i18n/link";
 import type { Article } from "@/lib/resources/content";
 import { cn } from "@/lib/resources/utils";
 
@@ -18,6 +21,7 @@ export function ArticleCard({
   eyebrow?: string;
   className?: string;
 }) {
+  const t = useT();
   return (
     <Link
       href={article.href}
@@ -39,7 +43,7 @@ export function ArticleCard({
         {article.youtubeId ? (
           <PlayCircle
             className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-            aria-label="Includes a video"
+            aria-label={t("Includes a video")}
           />
         ) : (
           <ArrowUpRight
@@ -67,6 +71,7 @@ export function ArticleRow({
   article: Article;
   rank: number;
 }) {
+  const t = useT();
   return (
     <Link
       href={article.href}
@@ -84,7 +89,7 @@ export function ArticleRow({
       {article.youtubeId ? (
         <PlayCircle
           className="size-4 shrink-0 text-muted-foreground"
-          aria-label="Includes a video"
+          aria-label={t("Includes a video")}
         />
       ) : null}
     </Link>

@@ -31,9 +31,11 @@ export const site = {
   gaId: "G-HVG3W650FB",
 } as const;
 
+import { msg } from "@/i18n/translate";
+
 export const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/benefits", label: "Why SeedSense?" },
-  { href: "/about", label: "Who We Are" },
-  { href: "/all-blogs", label: "Blogs" },
+  { href: "/", label: msg("Home") },
+  { href: "/benefits", label: msg("Why SeedSense?") },
+  { href: "/about", label: msg("Who We Are") },
+  { href: "/all-blogs", label: msg("Blogs") },
 ] as const;

@@ -7,6 +7,7 @@ import {
   getSessionSnapshot,
   subscribeToSession,
 } from "@/lib/session";
+import { useT } from "@/i18n/client";
 import { APP_URL } from "@/lib/resources/site";
 
 /**
@@ -19,6 +20,7 @@ import { APP_URL } from "@/lib/resources/site";
  * separate documents; only the cookie contract is common.
  */
 export function SessionCta({ className = "" }: { className?: string }) {
+  const t = useT();
   const session = useSyncExternalStore(
     subscribeToSession,
     getSessionSnapshot,
@@ -29,11 +31,13 @@ export function SessionCta({ className = "" }: { className?: string }) {
     <a
       href={APP_URL}
       aria-label={
-        session?.name ? `Dashboard — signed in as ${session.name}` : undefined
+        session?.name
+          ? t("Dashboard — signed in as {name}", { name: session.name })
+          : undefined
       }
       className={className}
     >
-      {session ? "Dashboard" : "Login"}
+      {session ? t("Dashboard") : t("Login")}
     </a>
   );
 }

@@ -1,0 +1,97 @@
+---
+title: Importar variedades em lote
+description: Como adicionar às Configurações de dados as variedades de uma safra inteira a partir de um CSV, e como ler o relatório de falhas quando linhas são rejeitadas.
+order: 2
+popular: true
+youtubeId: jPPzqS8VgT0
+videoDuration: "8:38"
+videoTitle: "Data Settings and Adding in New Varieties"
+videoRelated: true
+updated: "2026-09-01"
+keywords: ["em lote", "importar", "csv", "enviar", "muitas variedades", "modelo", "upload em massa"]
+---
+
+Vá em **Configurações de dados → Variedades** e escolha **Upload em massa**. A
+janela guia você por três etapas, e as duas primeiras são downloads.
+
+<Steps>
+  <Step title="Baixe o modelo CSV">
+    Mostra o formato correto e as colunas obrigatórias.
+  </Step>
+  <Step title="Baixe seus dados atuais">
+    O mesmo modelo preenchido com o que já está no sistema. Use-o para copiar a
+    grafia exata de fornecedores e classificações em vez de adivinhá-la.
+  </Step>
+  <Step title="Envie o seu CSV pronto">
+    Escolha o arquivo e a importação é executada.
+  </Step>
+</Steps>
+
+## Quando o upload em massa vale a pena
+
+As três colunas que precisam coincidir são o problema: todo tipo de variedade,
+fornecedor e classificação do arquivo tem de estar escrito exatamente como está
+no sistema. Por isso a importação compensa quando você está carregando **muitas
+variedades que compartilham fornecedor e classificação**, como o material
+comercial de uma safra vindo de uma única empresa, porque aí você preenche essas
+colunas uma vez e copia para baixo.
+
+Para cinco variedades de quatro fornecedores, adicioná-las uma a uma é mais
+rápido do que acertar a grafia em uma planilha.
+
+## As quatro colunas
+
+| Coluna | Deve coincidir com |
+| --- | --- |
+| Nome da variedade | Nada, mas precisa ser único na sua organização |
+| Tipo de variedade | Um dos oito tipos abaixo |
+| Classificação | Uma classificação de cultura existente |
+| Fornecedor | Um fornecedor existente |
+
+Os tipos de variedade válidos são Comercial, Descartada, Pré-comercial, Triagem,
+Encaixe, Pesquisa, Experimental e Pesquisa avançada. A comparação não diferencia
+maiúsculas de minúsculas, então `commercial` é aceito.
+
+Não há coluna de cultura. Uma variedade recebe sua cultura da classificação, e
+por isso a classificação precisa existir primeiro; veja
+[Gerenciar as configurações de dados](/data-and-sync/data-settings).
+
+## O que acontece com as linhas com erro
+
+As linhas são validadas uma a uma, então uma linha com erro não interrompe a
+importação. Você recebe a contagem dos dois resultados: *"Successfully uploaded
+42 varieties, but failed to upload 3 varieties."*
+
+Na web, **Download Details (CSV)** devolve as linhas que falharam com uma coluna
+`Error` explicando cada uma. Os quatro erros mais comuns:
+
+- `Variety name "X" already exists` — já está no catálogo
+- `Invalid variety type: "x"` — não é um dos oito
+- `Classification "X" not found` — crie-a antes em Classificações de cultura
+- `Supplier "X" not found` — crie-o antes em Fornecedores
+
+Corrija esse arquivo e envie de novo; as linhas que deram certo na primeira vez
+já estão lá dentro e serão rejeitadas como duplicadas se você as reenviar.
+
+<Callout variant="warning">
+  Nomes duplicados são rejeitados na importação, e isso é uma vantagem. Duas
+  grafias da mesma variedade são difíceis de desembaraçar depois que há avaliações
+  vinculadas às duas.
+</Callout>
+
+<Callout variant="tip">
+  Mantenha os números de melhorista na coluna Nome da variedade junto com os
+  nomes comerciais (`Ruby Red (BP123)`) para que ambos continuem pesquisáveis.
+  Veja [Adicionar uma variedade](/varieties/add-a-variety) para entender por que
+  isso importa.
+</Callout>
+
+Se um arquivo estiver dando trabalho, mande para nós. Preferimos ajudar a
+carregar corretamente as variedades de uma safra a ver você corrigindo linha por
+linha: [fale com o suporte](/contact).
+
+## Adicionando a um ensaio em vez disso
+
+Esta página trata do catálogo compartilhado. Colocar variedades em um ensaio
+específico é outra tela; veja
+[Atribuir variedades a um ensaio](/trials/assign-varieties-to-a-trial).

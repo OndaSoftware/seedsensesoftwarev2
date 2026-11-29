@@ -2,7 +2,6 @@
 
 import type FuseType from "fuse.js";
 import { FileText, PlayCircle, Search } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -22,6 +21,9 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/resources/ui/command";
+import { useLocale, useT } from "@/i18n/client";
+import { localizeHref } from "@/i18n/config";
+import Link from "@/i18n/link";
 import type { SearchDocument } from "@/lib/resources/search-index";
 
 type SearchContextValue = {
@@ -50,6 +52,8 @@ export function SearchProvider({
   documents: SearchDocument[];
   children: React.ReactNode;
 }) {
+  const t = useT();
+  const locale = useLocale();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -112,9 +116,9 @@ export function SearchProvider({
     (href: string) => {
       setIsOpen(false);
       setQuery("");
-      router.push(href);
+      router.push(localizeHref(locale, href));
     },
-    [router],
+    [router, locale],
   );
 
   const value = useMemo(() => ({ open }), [open]);
@@ -126,14 +130,14 @@ export function SearchProvider({
       <CommandDialog
         open={isOpen}
         onOpenChange={setIsOpen}
-        title="Search the help center"
-        description="Find a guide by title, topic, or keyword."
+        title={t("Search the help center")}
+        description={t("Find a guide by title, topic, or keyword.")}
         className="top-[15%]"
       >
         {/* shouldFilter is off because Fuse ranks the list, not cmdk. */}
         <Command shouldFilter={false} className="[&_[data-slot=command-input-wrapper]]:p-2">
           <CommandInput
-            placeholder="Search guides…"
+            placeholder={t("Search guides…")}
             value={query}
             onValueChange={setQuery}
           />
@@ -141,19 +145,25 @@ export function SearchProvider({
             <CommandEmpty>
               {fuse ? (
                 <span>
-                  No guides match “{query.trim()}”. Try a different word, or{" "}
-                  <Link className="underline" href="/resources/contact" onClick={() => setIsOpen(false)}>
-                    contact support
-                  </Link>
-                  .
+                  {t.rich(
+                    "No guides match “{query}”. Try a different word, or <contact>contact support</contact>.",
+                    {
+                      query: query.trim(),
+                      contact: (c) => (
+                        <Link className="underline" href="/resources/contact" onClick={() => setIsOpen(false)}>
+                          {c}
+                        </Link>
+                      ),
+                    },
+                  )}
                 </span>
               ) : (
-                <span>Loading search…</span>
+                <span>{t("Loading search…")}</span>
               )}
             </CommandEmpty>
 
             {results.length > 0 && (
-              <CommandGroup heading={query.trim() ? "Results" : "Popular guides"}>
+              <CommandGroup heading={query.trim() ? t("Results") : t("Popular guides")}>
                 {results.map((document) => (
                   <CommandItem
                     key={document.href}
@@ -185,6 +195,7 @@ export function SearchProvider({
 
 /** Compact trigger for the header. */
 export function SearchTrigger() {
+  const t = useT();
   const { open } = useSearch();
   return (
     <button
@@ -193,7 +204,7 @@ export function SearchTrigger() {
       className="touch-target flex h-9 w-full max-w-64 items-center gap-2 rounded-lg border border-border bg-background px-3 text-sm text-muted-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
       <Search className="size-4 shrink-0" aria-hidden />
-      <span className="truncate">Search guides…</span>
+      <span className="truncate">{t("Search guides…")}</span>
       <kbd className="ml-auto hidden shrink-0 rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline">
         ⌘K
       </kbd>
@@ -203,6 +214,7 @@ export function SearchTrigger() {
 
 /** Full-width trigger for the homepage hero. */
 export function HeroSearch() {
+  const t = useT();
   const { open } = useSearch();
   return (
     <button
@@ -211,7 +223,7 @@ export function HeroSearch() {
       className="flex h-13 w-full items-center gap-3 rounded-xl border border-border bg-background px-4 text-left text-base text-muted-foreground transition-colors duration-150 hover:border-foreground/25 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
       <Search className="size-5 shrink-0" aria-hidden />
-      <span className="truncate">Search for a guide…</span>
+      <span className="truncate">{t("Search for a guide…")}</span>
       <kbd className="ml-auto hidden shrink-0 rounded border border-border px-2 py-1 font-mono text-xs sm:inline">
         ⌘K
       </kbd>

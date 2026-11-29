@@ -1,0 +1,55 @@
+---
+title: Cultivos, regiones y áreas
+description: Los datos de referencia con los que se construyen los ensayos (cultivos y sus clasificaciones, y los cinco niveles de geografía) y el orden en que conviene configurarlos.
+order: 5
+youtubeId: jPPzqS8VgT0
+videoDuration: "8:38"
+videoTitle: "Data Settings and Adding in New Varieties"
+videoRelated: true
+updated: "2026-09-01"
+keywords: ["cultivos", "regiones", "estados", "áreas", "costas", "zonas", "clasificaciones", "datos de referencia"]
+---
+
+En **Configuración de datos** están los datos de referencia de los que se nutre
+cada ensayo. Vale la pena dejarlos bien hechos una sola vez.
+
+## Cultivos y clasificaciones
+
+Tres niveles, cada vez más específicos:
+
+**Cultivo → Clasificación de cultivo → Variedad**
+
+El cultivo es *Pimiento* o *Cebolla*. La clasificación es la división comercial
+dentro de él: *Pimiento morrón verde*, *Pimiento morrón amarillo*, *Pimiento
+morrón rojo*, *Jalapeño*, o, en cebolla, *Día corto* y *Día largo*. La variedad
+es la línea individual que siembras.
+
+Así es también como una variedad conoce su cultivo. Nunca asignas un cultivo
+directamente a una variedad: lo hereda a través de su clasificación, y por eso
+la clasificación tiene que existir antes que la variedad.
+
+Las características se asignan a nivel de **cultivo**, así que todas las
+clasificaciones de *Pimiento* se evalúan con la misma lista de características.
+Consulta [Características del cultivo](/evaluations/crop-traits).
+
+## Geografía: cinco niveles anidados
+
+**Costa → Región → Estado → Área → Zona**
+
+Un ensayo se ubica en una **zona**, que es la unidad más pequeña y específica:
+"Bakersfield sur" sería todo lo que queda al sur de cierta carretera, y "Santa
+María occidental" todo lo que queda al oeste de la 101. Defínelas de modo que
+todo lo que está dentro de una zona comparta clima y suelo, porque eso es lo que
+hace que dos ensayos de la misma zona sean realmente comparables.
+
+El rancho y el campo son texto libre en el propio ensayo y no forman parte de
+esta jerarquía.
+
+Las zonas también determinan las **Áreas de representantes de proveedores**, que
+deciden quién recibe un correo sobre un ensayo. Consulta
+[Exportar y enviar por correo los informes de ensayo](/trials/reports-and-emails).
+
+<Callout variant="tip">
+  Configura esto antes de crear ensayos. Agregar una región después es fácil;
+  pasar cincuenta ensayos existentes a ella, no.
+</Callout>

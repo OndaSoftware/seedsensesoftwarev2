@@ -1,11 +1,13 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { CategoryIcon } from "@/components/resources/category-icon";
+import { useT } from "@/i18n/client";
+import { stripLocale } from "@/i18n/config";
+import Link from "@/i18n/link";
 import type { CategoryWithArticles } from "@/lib/resources/content";
 import { cn } from "@/lib/resources/utils";
 
@@ -24,8 +26,10 @@ export function SidebarNav({
   /** Lets the mobile sheet close itself when a link is followed. */
   onNavigate?: () => void;
 }) {
-  const pathname = usePathname();
-  const activeCategory = pathname.split("/")[1] ?? "";
+  const t = useT();
+  const pathname = stripLocale(usePathname() ?? "/").path.replace(/(.)\/$/, "$1");
+  // Paths look like /resources/<category>/<article>.
+  const activeCategory = pathname.split("/")[2] ?? "";
   // Only categories the reader has explicitly opened or closed are stored.
   // Everything untouched follows the active category, so navigating expands the
   // topic you land in without an effect syncing state back to the URL.
@@ -40,7 +44,7 @@ export function SidebarNav({
   }
 
   return (
-    <nav aria-label="Help topics" className="flex flex-col gap-0.5 text-sm">
+    <nav aria-label={t("Help topics")} className="flex flex-col gap-0.5 text-sm">
       {categories.map((category) => {
         const expanded = isExpanded(category.slug);
         const isActiveCategory = activeCategory === category.slug;
@@ -72,7 +76,11 @@ export function SidebarNav({
                 type="button"
                 onClick={() => toggle(category.slug)}
                 aria-expanded={expanded}
-                aria-label={`${expanded ? "Collapse" : "Expand"} ${category.title}`}
+                aria-label={
+                  expanded
+                    ? t("Collapse {title}", { title: category.title })
+                    : t("Expand {title}", { title: category.title })
+                }
                 className="touch-target-icon flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 <ChevronRight

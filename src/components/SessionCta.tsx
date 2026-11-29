@@ -6,6 +6,7 @@ import {
   getSessionSnapshot,
   subscribeToSession,
 } from "@/lib/session";
+import { useT } from "@/i18n/client";
 import { site } from "@/lib/site";
 
 /**
@@ -24,13 +25,16 @@ import { site } from "@/lib/site";
  */
 export default function SessionCta({
   className = "",
-  signedInLabel = "Dashboard",
-  signedOutLabel = "Login",
+  signedInLabel,
+  signedOutLabel,
 }: {
   className?: string;
   signedInLabel?: string;
   signedOutLabel?: string;
 }) {
+  const t = useT();
+  const inLabel = signedInLabel ?? t("Dashboard");
+  const outLabel = signedOutLabel ?? t("Login");
   const session = useSyncExternalStore(
     subscribeToSession,
     getSessionSnapshot,
@@ -41,11 +45,13 @@ export default function SessionCta({
     <a
       href={site.portalUrl}
       aria-label={
-        session?.name ? `${signedInLabel} — signed in as ${session.name}` : undefined
+        session?.name
+          ? t("{label} — signed in as {name}", { label: inLabel, name: session.name })
+          : undefined
       }
       className={`whitespace-nowrap ${className}`}
     >
-      {session ? signedInLabel : signedOutLabel}
+      {session ? inLabel : outLabel}
     </a>
   );
 }

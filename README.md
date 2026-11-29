@@ -44,3 +44,15 @@ npm run dev       # http://localhost:3000
 This repo publishes **https://seedsensesoftware.com**. Next.js is exported as static HTML (`output: "export"`). Every push to `main` runs `.github/workflows/deploy.yml`, which builds `out/` and deploys it with GitHub Actions.
 
 The custom domain and HTTPS certificate stay on this repository. DNS for the apex already points at GitHub Pages (`185.199.108–111.153`); `www` is a CNAME to `ondasoftware.github.io`.
+
+## Languages (English · Español · Português)
+
+The site is available in English (unprefixed URLs), Spanish (`/es/…`) and Portuguese (`/pt/…`), including the `/resources` help center.
+First-time visitors whose browser languages include Spanish or Portuguese (e.g. `es-MX`, `pt-BR`) are redirected automatically; anything else stays English. The globe icon in the header switches language and remembers the choice.
+
+Copy lives in `src/i18n/messages/<es|pt>/*.json` (gettext-style: the English text is the key) and is used through `t("English text")` — see `src/i18n/README.md`. Translated help-center articles are in `content/i18n/<es|pt>/articles/`.
+
+```bash
+npm run i18n:check                                   # every t() string translated, placeholders intact
+node scripts/check-localized-articles.mjs            # translated articles mirror the English structure
+```

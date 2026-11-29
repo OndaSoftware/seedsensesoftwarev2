@@ -1,5 +1,4 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
-import Link from "next/link";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
@@ -7,18 +6,7 @@ import remarkGfm from "remark-gfm";
 import { Callout } from "@/components/resources/mdx/callout";
 import { Step, Steps } from "@/components/resources/mdx/steps";
 import { VideoEmbed } from "@/components/resources/video-embed";
-import { toResourcesHref } from "@/lib/resources/href";
-
-/** Internal links get client-side navigation; external ones open safely. */
-function MdxLink({ href = "", ...props }: React.ComponentProps<"a">) {
-  if (href.startsWith("/")) {
-    return <Link href={toResourcesHref(href)} {...props} />;
-  }
-  if (href.startsWith("#")) {
-    return <a href={href} {...props} />;
-  }
-  return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />;
-}
+import { MdxLink } from "@/components/resources/mdx/mdx-link";
 
 /** Wide tables scroll inside themselves rather than widening the page. */
 function MdxTable(props: React.ComponentProps<"table">) {
