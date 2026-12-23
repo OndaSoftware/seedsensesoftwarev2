@@ -79,7 +79,7 @@ export default function HomePage() {
             style={fadeUp(0.6)}
           >
             {t(
-              "SeedSense brings every trial and evaluation together by variety, so your seed company can compare the candidates and decide what to sell next. Your team records the data in the field, even without signal.",
+              "Compare varieties with your own trial data and decide what to sell next.",
             )}
           </p>
           <div
