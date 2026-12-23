@@ -72,7 +72,7 @@ const team = [
     name: "Faseeh Hyder",
     initials: "FH",
     role: msg("Engineering"),
-    bio: msg("Faseeh builds SeedSense alongside Joao and specializes in full-stack apps. He studied Computer Science and has pursued certifications in Flutter."),
+    bio: msg("Faseeh has built SeedSense alongside Joao since 2024, from the field app that works offline to the web app used in the office. A Computer Systems Engineering graduate of Mehran University, he specializes in full-stack mobile and web products."),
     photo: null,
   },
 ];
