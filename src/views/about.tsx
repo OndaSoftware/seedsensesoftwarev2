@@ -72,7 +72,7 @@ const team = [
     name: "Faseeh Hyder",
     initials: "FH",
     role: msg("Engineering"),
-    bio: msg("Faseeh has built SeedSense alongside Joao since 2024, from the field app that works offline to the web app used in the office. A Computer Systems Engineering graduate of Mehran University, he specializes in full-stack mobile and web products."),
+    bio: msg("Faseeh has been the main engineer on SeedSense since the project began in 2024. He works across the mobile app, the web app and the backend, including the offline sync that lets teams score trials without signal. He holds a degree in Computer Systems Engineering from Mehran University."),
     photo: null,
   },
 ];
