@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
 /**
- * The dark "Leave the spreadsheets behind" contact section shared by
+ * The dark "Your next variety could already be in your trials" contact section shared by
  * every page of the original site (section.home-cta#contact).
  */
 export default function ContactCta() {
@@ -27,12 +27,12 @@ export default function ContactCta() {
         </Reveal>
         <Reveal delay={1}>
           <h2 className="heading-section mb-6 text-white">
-            {t("Leave the spreadsheets behind.")}
+            {t("Your next variety could already be in your trials.")}
           </h2>
         </Reveal>
         <Reveal delay={2}>
           <p className="mb-12 text-[1.08rem] leading-relaxed text-white/50">
-            {t("Join seed companies using SeedSense to run faster, more accurate trials—starting today.")}
+            {t("Leave the spreadsheets behind. Join the seed companies using SeedSense to run faster, more accurate trials and decide what to sell next.")}
           </p>
         </Reveal>
         <Reveal delay={3}>

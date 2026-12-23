@@ -26,12 +26,22 @@ describe("AboutPage", () => {
         name: /seed industry know-how\. software craft/i,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/one founder comes from the software industry/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/product development and sales at seed companies/i),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Industry Focused")).toBeInTheDocument();
-    expect(screen.getByAltText("Onda Software Team")).toBeInTheDocument();
+    expect(screen.getByText(/are Cal Poly graduates/i)).toBeInTheDocument();
+  });
+
+  it("introduces the team, with photos of the founders", () => {
+    render(<AboutPage />);
+    ["Joao Cavalcanti", "Hunter Singh", "Faseeh Hyder"].forEach((name) => {
+      expect(screen.getByRole("heading", { level: 3, name })).toBeInTheDocument();
+    });
+    expect(screen.getByRole("img", { name: "Joao Cavalcanti" })).toHaveAttribute(
+      "src",
+      expect.stringContaining("joao_in_the_field.jpeg"),
+    );
+    expect(screen.getByRole("img", { name: "Hunter Singh" })).toHaveAttribute(
+      "src",
+      expect.stringContaining("hunter_in_the_field.jpeg"),
+    );
   });
 
   it("links to the Onda Software website", () => {
@@ -46,7 +56,7 @@ describe("AboutPage", () => {
   it("renders the contact section", () => {
     render(<AboutPage />);
     expect(
-      screen.getByRole("heading", { name: /leave the spreadsheets behind/i }),
+      screen.getByRole("heading", { name: /your next variety could already be in your trials/i }),
     ).toBeInTheDocument();
   });
 });

@@ -27,7 +27,7 @@ export default function SiteFooter() {
               />
             </Link>
             <p className="mb-6 max-w-[260px] text-[0.925rem] leading-relaxed text-white/60">
-              {t("The seed trial platform built for modern agribusiness.")}
+              {t("The seed trial platform that helps you decide what to sell next.")}
             </p>
             <a
               href="#contact"

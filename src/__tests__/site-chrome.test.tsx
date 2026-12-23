@@ -75,7 +75,7 @@ describe("ContactCta", () => {
   it("renders the shared contact section with call and email actions", () => {
     render(<ContactCta />);
     expect(
-      screen.getByRole("heading", { name: /leave the spreadsheets behind/i }),
+      screen.getByRole("heading", { name: /your next variety could already be in your trials/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /call us/i })).toHaveAttribute(
       "href",

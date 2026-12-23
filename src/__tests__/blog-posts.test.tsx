@@ -51,7 +51,7 @@ describe.each(pages)("blog post page: %s", (slug, Page) => {
   it("ends with the shared contact section", () => {
     render(<Page />);
     expect(
-      screen.getByRole("heading", { name: /leave the spreadsheets behind/i }),
+      screen.getByRole("heading", { name: /your next variety could already be in your trials/i }),
     ).toBeInTheDocument();
   });
 });

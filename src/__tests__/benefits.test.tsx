@@ -7,7 +7,7 @@ describe("BenefitsPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /built for everyone.*in the trial/i,
+        name: /built for everyone.*who helps choose.*the next variety/i,
       }),
     ).toBeInTheDocument();
   });
@@ -24,19 +24,19 @@ describe("BenefitsPage", () => {
   it("renders the core benefit for each stakeholder", () => {
     render(<BenefitsPage />);
     expect(
-      screen.getByRole("heading", { name: /input field data online or offline/i }),
+      screen.getByRole("heading", { name: /record it where you see it/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /sync once, share across the company/i }),
+      screen.getByRole("heading", { name: /one set of results for the whole company/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /task management that stays visible/i }),
+      screen.getByRole("heading", { name: /no gaps in the trial/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /automated trial map emails/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /compare varieties before you sell/i }),
+      screen.getByRole("heading", { name: /proof before you commit/i }),
     ).toBeInTheDocument();
   });
 
@@ -56,7 +56,7 @@ describe("BenefitsPage", () => {
   it("renders the contact section", () => {
     render(<BenefitsPage />);
     expect(
-      screen.getByRole("heading", { name: /leave the spreadsheets behind/i }),
+      screen.getByRole("heading", { name: /your next variety could already be in your trials/i }),
     ).toBeInTheDocument();
   });
 });
