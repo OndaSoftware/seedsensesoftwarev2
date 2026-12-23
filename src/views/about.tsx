@@ -72,7 +72,7 @@ const team = [
     name: "Faseeh Hyder",
     initials: "FH",
     role: msg("Engineering"),
-    bio: msg("Builds SeedSense alongside Joao, from Pakistan."),
+    bio: msg("Builds SeedSense alongside Joao."),
     photo: null,
   },
 ];
