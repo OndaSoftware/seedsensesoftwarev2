@@ -41,6 +41,7 @@ const roles = [
 
 export default function BenefitsPage() {
   const t = useT();
+  const br = () => <br />;
   return (
     <>
       <section className="relative flex min-h-[48vh] items-center justify-center overflow-hidden bg-cream px-6 pt-24 pb-16 text-center sm:min-h-[52vh] sm:px-8 sm:pt-32 sm:pb-20">
@@ -53,7 +54,7 @@ export default function BenefitsPage() {
             {t("Why SeedSense")}
           </div>
           <h1 className="heading-display mb-6 text-ink">
-            {t.rich("Built for everyone<br/>in the trial.")}
+            {t.rich("Built for everyone<br/>who helps choose<br/>the next variety.", { br })}
           </h1>
           <p className="mx-auto max-w-[560px] text-[clamp(1rem,2vw,1.18rem)] leading-[1.75] font-light text-fern">
             {t(
@@ -97,26 +98,27 @@ export default function BenefitsPage() {
         number="01"
         role={t("Product Developers")}
         title={t.rich(
-          "Capture the trial in the field.<br/>Share it once you're back.",
+          "Your field work decides<br/>what gets sold.",
+          { br },
         )}
         text={t(
-          "Product developers log trials on a phone or tablet—online or fully offline. When the device reconnects, results sync to the cloud so the rest of the company can work from the same data.",
+          "Log trials on a phone or tablet, online or fully offline. When the device reconnects, your results sync to the cloud and count toward each variety's record.",
         )}
         benefits={[
           {
-            title: t("Input field data online or offline"),
+            title: t("Record it where you see it"),
             text: t(
-              "Record locations, layouts, scores, photos, and notes in the app, even with no signal.",
+              "Capture locations, layouts, scores, photos, and notes in the app, even with no signal.",
             ),
           },
           {
-            title: t("Sync once, share across the company"),
+            title: t("One set of results for the whole company"),
             text: t(
-              "The moment you reconnect, trial data lands in the cloud for research, sales, and leadership.",
+              "The moment you reconnect, trial data lands in the cloud, so research, sales, and leadership judge varieties on the same results.",
             ),
           },
           {
-            title: t("Task management that stays visible"),
+            title: t("No gaps in the trial"),
             text: t(
               "Assign thinning, monitoring, and evaluation work so nothing slips between visits.",
             ),
@@ -142,9 +144,9 @@ export default function BenefitsPage() {
         id="partners-growers"
         number="02"
         role={t("Partners, Dealers & Growers")}
-        title={t.rich("Reports arrive on their own.<br/>No chasing PDFs.")}
+        title={t.rich("Give partners<br/>a reason to back<br/>the variety.", { br })}
         text={t(
-          "Partner seed suppliers, dealer companies, and growers do not need to live in the app. SeedSense emails them trial maps and evaluation reports automatically, so everyone sees the same result without extra work.",
+          "Suppliers, dealers, and growers see how a variety performed without needing to use the app. SeedSense emails them trial maps and evaluation reports automatically.",
         )}
         benefits={[
           {
@@ -154,9 +156,9 @@ export default function BenefitsPage() {
             ),
           },
           {
-            title: t("Evaluation reports, delivered"),
+            title: t("Results they can read"),
             text: t(
-              "Scores, photos, and notes go out as professional reports—not spreadsheet dumps.",
+              "Scores, photos, and notes go out as professional reports, not spreadsheet dumps.",
             ),
           },
           {
@@ -184,27 +186,27 @@ export default function BenefitsPage() {
         id="sales-managers"
         number="03"
         role={t("Sales Managers")}
-        title={t.rich("See what actually works.<br/>Decide what to sell next.")}
+        title={t.rich("See what actually works.<br/>Decide what to sell next.", { br })}
         text={t(
-          "Sales managers get the payoff of every trial in one catalog. Aggregated evaluations and variety records make it obvious which lines perform—and side-by-side comparison shows what belongs in the next offering.",
+          "Every trial your company runs ends up in one catalog, organized by variety. See which lines perform, compare the strongest candidates, and choose what belongs in your next offering.",
         )}
         benefits={[
           {
-            title: t("Aggregation of trials, evals, and varieties"),
+            title: t("The full record of every variety"),
             text: t(
               "Every recorded trial rolls up to the variety: total trials, completed evaluations, average score, and maturity.",
             ),
           },
           {
-            title: t("Find working varieties fast"),
+            title: t("A shortlist in a few filters"),
             text: t(
-              "Filter the catalog by crop, region, and performance instead of hunting through old spreadsheets.",
+              "Narrow the catalog by crop, region, and performance instead of hunting through old spreadsheets.",
             ),
           },
           {
-            title: t("Compare varieties before you sell"),
+            title: t("Proof before you commit"),
             text: t(
-              "Put two lines next to each other—scores, maps, charts, and photos—and pick what to promote next.",
+              "Put two lines next to each other, with scores, maps, charts, and photos, and pick what to promote next.",
             ),
           },
         ]}

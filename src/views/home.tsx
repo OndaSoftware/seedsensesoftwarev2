@@ -33,8 +33,8 @@ const howItWorksSteps = [
   {
     num: "04",
     icon: FaShareAlt,
-    title: msg("Report & Share"),
-    text: msg("Generate and distribute trial maps and PDF reports to farmers, suppliers, and sales teams."),
+    title: msg("Compare & Decide"),
+    text: msg("Compare varieties side by side, decide what to sell next, and send the reports to farmers, suppliers, and sales teams."),
   },
 ];
 
@@ -69,7 +69,7 @@ export default function HomePage() {
             className="heading-display mb-7 animate-fade-up text-ink opacity-0"
             style={fadeUp(0.4)}
           >
-            {t.rich("Reinvent Your<br/><span>Seed Trials.</span>", {
+            {t.rich("Find the next variety<br/><span>worth selling.</span>", {
               br,
               span: (c) => <span className="text-primary">{c}</span>,
             })}
@@ -79,7 +79,7 @@ export default function HomePage() {
             style={fadeUp(0.6)}
           >
             {t(
-              "Track field trials, manage product entries, and get real-time insights— all in a single platform built for seed companies.",
+              "SeedSense brings every trial and evaluation together by variety, so your seed company can compare the candidates and decide what to sell next. Your team records the data in the field, even without signal.",
             )}
           </p>
           <div
@@ -145,8 +145,8 @@ export default function HomePage() {
       {/* Feature sections */}
       <ScrollFeature
         eyebrow={t("Mobile & Field-Ready")}
-        title={t.rich("Works everywhere.<br/>Even without signal.", { br })}
-        text={t("SeedSense's offline-first mobile app means your team records trial data deep in the field, with or without connectivity. Everything syncs the moment you're back online.")}
+        title={t.rich("Record every result,<br/>even without signal.", { br })}
+        text={t("A good decision needs complete trial data. The offline-first mobile app lets your team record results deep in the field, and everything syncs the moment they're back online.")}
         bullets={[
           t("Full offline functionality on iOS & Android"),
           t("Automatic background sync on reconnect"),
@@ -162,8 +162,8 @@ export default function HomePage() {
       />
       <ScrollFeature
         eyebrow={t("GPS & Mapping")}
-        title={t.rich("See every trial,<br/>precisely located.", { br })}
-        text={t("Visualize all your trial locations on an interactive map. Share with your team, navigate to remote field sites, and coordinate across geographies with confidence.")}
+        title={t.rich("Know where each<br/>variety was tested.", { br })}
+        text={t("See all your trial locations on an interactive map, so you can read each result alongside the place it came from. Share the map with your team and navigate straight to remote sites.")}
         bullets={[
           t("Precise GPS trial location tracking"),
           t("Shareable maps for field teams"),
@@ -181,11 +181,11 @@ export default function HomePage() {
       />
       <ScrollFeature
         eyebrow={t("Evaluations & Scoring")}
-        title={t.rich("Grade with precision.<br/>Decide with confidence.", { br })}
-        text={t("Log crop scores, custom trait observations, and photos in real time from any device. Customizable scoring templates mean you track exactly what matters for your program.")}
+        title={t.rich("Score the traits that<br/>decide what you sell.", { br })}
+        text={t("Set up scoring templates around the traits that matter to your program. Your team scores every trial against the same template, so varieties can be compared fairly.")}
         bullets={[
           t("Customizable crop trait templates"),
-          t("Photo-attached field evaluations"),
+          t("Field photos attached to each evaluation"),
           t("Side-by-side performance comparisons"),
         ]}
         image={{
@@ -199,8 +199,8 @@ export default function HomePage() {
       />
       <ScrollFeature
         eyebrow={t("Reports & Sharing")}
-        title={t.rich("From field data<br/>to boardroom report.", { br })}
-        text={t("Generate professional trial maps and evaluation reports at the click of a button. Share with farmers, suppliers, and sales teams via PDF or email—no formatting required.")}
+        title={t.rich("Show everyone<br/>why you chose it.", { br })}
+        text={t("Generate professional trial maps and evaluation reports at the click of a button. Send them to farmers, suppliers, and sales teams, so the people who grow and sell the variety see the results behind it.")}
         bullets={[
           t("Auto-generated PDF trial reports"),
           t("Email sharing to any stakeholder"),
@@ -216,12 +216,12 @@ export default function HomePage() {
         reversed
       />
       <ScrollFeature
-        eyebrow={t("Variety Catalog")}
+        eyebrow={t("Choose your next variety")}
         title={t.rich("Find the next best variety.<br/>Compare with proof.", { br })}
-        text={t("Every trial and evaluation your team records rolls up in the web app. See which varieties actually work across sites, then compare them side by side before you decide what to sell next.")}
+        text={t("Every trial and evaluation your team records rolls up to the variety. See which ones work across sites and seasons, put two side by side, and go into your next lineup decision with the evidence in front of you.")}
         bullets={[
-          t("Aggregated trials, evaluations, and scores per variety"),
-          t("Side-by-side comparison with maps, charts, and photos"),
+          t("Total trials, completed evaluations, average score, and maturity for each variety"),
+          t("Side-by-side comparison with scores, maps, charts, and photos"),
           t("A living catalog of what to promote, sell, and drop"),
         ]}
         image={{
@@ -247,7 +247,7 @@ export default function HomePage() {
                 {t("How It Works")}
               </span>
               <h2 className="heading-section text-white">
-                {t.rich("From planting to<br/>report in four steps.", { br })}
+                {t.rich("From planting to<br/>your next variety<br/>in four steps.", { br })}
               </h2>
             </div>
             <p className="pb-1 text-base leading-[1.72] text-white/45">

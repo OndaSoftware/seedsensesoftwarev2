@@ -14,7 +14,7 @@ describe("HomePage", () => {
   it("renders the hero headline and demo CTA", () => {
     render(<HomePage />);
     expect(
-      screen.getByRole("heading", { level: 1, name: /reinvent your seed trials/i }),
+      screen.getByRole("heading", { level: 1, name: /find the next variety\s*worth selling/i }),
     ).toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: "Request a Demo" }).length,
@@ -33,16 +33,16 @@ describe("HomePage", () => {
   it("renders all five feature sections", () => {
     render(<HomePage />);
     expect(
-      screen.getByRole("heading", { name: /works everywhere\..*even without signal/i }),
+      screen.getByRole("heading", { name: /record every result,.*even without signal/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /see every trial,.*precisely located/i }),
+      screen.getByRole("heading", { name: /know where each.*variety was tested/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /grade with precision/i }),
+      screen.getByRole("heading", { name: /score the traits that.*decide what you sell/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /from field data.*to boardroom report/i }),
+      screen.getByRole("heading", { name: /show everyone.*why you chose it/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /find the next best variety/i }),
@@ -54,7 +54,7 @@ describe("HomePage", () => {
 
   it("renders the four How It Works steps", () => {
     render(<HomePage />);
-    ["Plant Your Trial", "Manage Tasks", "Evaluate Your Trial", "Report & Share"].forEach(
+    ["Plant Your Trial", "Manage Tasks", "Evaluate Your Trial", "Compare & Decide"].forEach(
       (step) => {
         expect(screen.getByRole("heading", { name: step })).toBeInTheDocument();
       },
@@ -64,7 +64,7 @@ describe("HomePage", () => {
   it("renders the contact section", () => {
     render(<HomePage />);
     expect(
-      screen.getByRole("heading", { name: /leave the spreadsheets behind/i }),
+      screen.getByRole("heading", { name: /your next variety could already be in your trials/i }),
     ).toBeInTheDocument();
   });
 });
