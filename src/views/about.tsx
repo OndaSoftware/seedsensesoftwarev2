@@ -48,7 +48,7 @@ const team = [
     name: "Joao Cavalcanti",
     initials: "JC",
     role: msg("Co-founder, Engineering"),
-    bio: msg("Builds the software behind SeedSense."),
+    bio: msg("Joao builds the software behind SeedSense. A Computer Science graduate of Cal Poly, Joao brings experience in product software development at Udemy, a large tech company."),
     photo: {
       src: s3Media("joao_in_the_field.jpeg"),
       width: 768,
@@ -60,7 +60,7 @@ const team = [
     name: "Hunter Singh",
     initials: "HS",
     role: msg("Co-founder, Product"),
-    bio: msg("Shapes the product, drawing on years of planting trials at Santa Maria Seeds."),
+    bio: msg("Hunter shapes the product, drawing on an extensive background in agriculture. An Ag Business graduate of Cal Poly, he gained seed trialing experience at Santa Maria Seeds and now runs a seed testing lab."),
     photo: {
       src: s3Media("hunter_in_the_field.jpeg"),
       width: 5120,
@@ -72,7 +72,7 @@ const team = [
     name: "Faseeh Hyder",
     initials: "FH",
     role: msg("Engineering"),
-    bio: msg("Builds SeedSense alongside Joao."),
+    bio: msg("Faseeh builds SeedSense alongside Joao and specializes in full-stack apps. He studied Computer Science and has pursued certifications in Flutter."),
     photo: null,
   },
 ];
