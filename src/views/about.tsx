@@ -47,8 +47,8 @@ const team = [
   {
     name: "Joao Cavalcanti",
     initials: "JC",
-    role: msg("Co-founder, Software"),
-    bio: msg("Joao studied Computer Science at Cal Poly and spent years in the software industry before starting the company with Hunter."),
+    role: msg("Co-founder, Engineering"),
+    bio: msg("Builds SeedSense. Studied Computer Science at Cal Poly."),
     photo: {
       src: s3Media("joao_in_the_field.jpeg"),
       width: 768,
@@ -59,8 +59,8 @@ const team = [
   {
     name: "Hunter Singh",
     initials: "HS",
-    role: msg("Co-founder, Seed Industry"),
-    bio: msg("Hunter studied Ag Business at Cal Poly and spent years planting trials at Santa Maria Seeds."),
+    role: msg("Co-founder, Product"),
+    bio: msg("Shapes the product, drawing on years of planting trials at Santa Maria Seeds."),
     photo: {
       src: s3Media("hunter_in_the_field.jpeg"),
       width: 5120,
@@ -72,7 +72,7 @@ const team = [
     name: "Faseeh Hyder",
     initials: "FH",
     role: msg("Engineering"),
-    bio: msg("Faseeh is the engineer on our team, building SeedSense from Pakistan."),
+    bio: msg("Builds SeedSense from Pakistan."),
     photo: null,
   },
 ];
