@@ -48,7 +48,7 @@ const team = [
     name: "Joao Cavalcanti",
     initials: "JC",
     role: msg("Co-founder, Engineering"),
-    bio: msg("Builds SeedSense. Studied Computer Science at Cal Poly."),
+    bio: msg("Builds the software behind SeedSense."),
     photo: {
       src: s3Media("joao_in_the_field.jpeg"),
       width: 768,
@@ -72,7 +72,7 @@ const team = [
     name: "Faseeh Hyder",
     initials: "FH",
     role: msg("Engineering"),
-    bio: msg("Builds SeedSense from Pakistan."),
+    bio: msg("Builds SeedSense alongside Joao, from Pakistan."),
     photo: null,
   },
 ];
