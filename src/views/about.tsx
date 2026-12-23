@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { useT } from "@/i18n/client";
+import { msg } from "@/i18n/translate";
 import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
 import { s3Media } from "@/lib/media";
@@ -37,6 +38,45 @@ const ondaLink = (c: ReactNode) => (
   </a>
 );
 
+/**
+ * `crop` is the 4:5 area of the original photo to show, as fractions of its
+ * width and height. It keeps the person large and other companies' trial signs
+ * out of the frame.
+ */
+const team = [
+  {
+    name: "Joao Cavalcanti",
+    initials: "JC",
+    role: msg("Co-founder, Software"),
+    bio: msg("Joao studied Computer Science at Cal Poly and spent years in the software industry before starting the company with Hunter."),
+    photo: {
+      src: s3Media("joao_in_the_field.jpeg"),
+      width: 768,
+      height: 1024,
+      crop: { x: 154 / 768, y: 330 / 1024, width: 448 / 768, height: 560 / 1024 },
+    },
+  },
+  {
+    name: "Hunter Singh",
+    initials: "HS",
+    role: msg("Co-founder, Seed Industry"),
+    bio: msg("Hunter studied Ag Business at Cal Poly and spent years planting trials at Santa Maria Seeds."),
+    photo: {
+      src: s3Media("hunter_in_the_field.jpeg"),
+      width: 5120,
+      height: 3840,
+      crop: { x: 1700 / 5120, y: 1250 / 3840, width: 2000 / 5120, height: 2500 / 3840 },
+    },
+  },
+  {
+    name: "Faseeh Hyder",
+    initials: "FH",
+    role: msg("Engineering"),
+    bio: msg("Faseeh is the engineer on our team, building SeedSense from Pakistan."),
+    photo: null,
+  },
+];
+
 export default function AboutPage() {
   const t = useT();
   return (
@@ -53,7 +93,7 @@ export default function AboutPage() {
           <h1 className="heading-display mb-6 text-ink">{t("Who We Are")}</h1>
           <p className="mx-auto max-w-[540px] text-[clamp(1.05rem,2vw,1.2rem)] leading-[1.75] font-light text-fern">
             {t.rich(
-              "SeedSense is part of <onda>Onda Software</onda>, built to solve a problem seed companies have lived with for decades.",
+              "SeedSense is part of <onda>Onda Software</onda>, built by people who have planted the trials and written the software.",
               { onda: ondaLink },
             )}
           </p>
@@ -74,31 +114,29 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-white px-6 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-20">
-          <div>
-            <Reveal>
-              <SectionLabel>{t("The Founders")}</SectionLabel>
-            </Reveal>
-            <Reveal delay={1}>
-              <h2 className="heading-section mt-3 mb-6 text-forest">
-                {t("Seed industry know-how. Software craft.")}
-              </h2>
-            </Reveal>
-            <Reveal delay={2}>
-              <p className="mb-5 text-[1.05rem] leading-[1.82] text-[#5e6e60]">
+        <div className="mx-auto max-w-[1100px]">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-20">
+            <div>
+              <Reveal>
+                <SectionLabel>{t("The Founders")}</SectionLabel>
+              </Reveal>
+              <Reveal delay={1}>
+                <h2 className="heading-section mt-3 text-forest">
+                  {t("Seed industry know-how. Software craft.")}
+                </h2>
+              </Reveal>
+            </div>
+            <Reveal delay={2} className="space-y-5">
+              <p className="text-[1.05rem] leading-[1.82] text-[#5e6e60]">
                 {t(
-                  "SeedSense was founded by two friends who kept hearing the same frustration from seed companies: trial data scattered across spreadsheets, emails, and notebooks, with no single source of truth.",
+                  "Joao Cavalcanti and Hunter Singh are Cal Poly graduates who took different paths, one into software and the other into seeds. After years in their own industries, they started the company to help Seedway with its trials.",
                 )}
               </p>
-            </Reveal>
-            <Reveal delay={3}>
-              <p className="mb-5 text-[1.05rem] leading-[1.82] text-[#5e6e60]">
+              <p className="text-[1.05rem] leading-[1.82] text-[#5e6e60]">
                 {t(
-                  "One founder comes from the software industry. The other spent years in product development and sales at seed companies. That mix is the point — the product is built by people who know both the code and the field.",
+                  "Seed companies kept describing the same frustration: trial data scattered across spreadsheets, emails, and notebooks, with no single source of truth to show which variety to sell next. SeedSense is built by people who know both the code and the field.",
                 )}
               </p>
-            </Reveal>
-            <Reveal delay={4}>
               <p className="text-[1.05rem] leading-[1.82] text-[#5e6e60]">
                 {t.rich(
                   "SeedSense is part of <onda>Onda Software</onda>, a company focused on solving niche problems with practical tools — not generic software that asks the industry to change how it works.",
@@ -107,25 +145,46 @@ export default function AboutPage() {
               </p>
             </Reveal>
           </div>
-          <Reveal delay={2} className="-order-1 md:order-none">
-            <div className="relative">
-              <Image
-                src={s3Media("pic02new.jpg")}
-                alt={t("Onda Software Team")}
-                width={612}
-                height={408}
-                className="w-full rounded-[22px] shadow-[0_40px_80px_rgba(8,15,10,0.2)]"
-              />
-              <div className="absolute bottom-[-1.25rem] left-4 rounded-2xl bg-night px-8 py-6 shadow-[0_20px_48px_rgba(8,15,10,0.3)] md:bottom-[-1.75rem] md:left-[-1.75rem]">
-                <span className="block font-serif text-[2.8rem] leading-none font-semibold text-accent">
-                  100%
-                </span>
-                <span className="mt-1.5 block text-[0.72rem] tracking-[0.12em] text-white/50 uppercase">
-                  {t("Industry Focused")}
-                </span>
-              </div>
-            </div>
-          </Reveal>
+
+          <ul className="mt-14 grid grid-cols-1 gap-10 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {team.map((person, index) => (
+              <li key={person.name}>
+                <Reveal delay={index as 0 | 1 | 2}>
+                  {person.photo ? (
+                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-mint">
+                      <Image
+                        src={person.photo.src}
+                        alt={person.name}
+                        width={person.photo.width}
+                        height={person.photo.height}
+                        className="absolute max-w-none"
+                        style={{
+                          width: `${100 / person.photo.crop.width}%`,
+                          height: `${100 / person.photo.crop.height}%`,
+                          left: `${(-100 * person.photo.crop.x) / person.photo.crop.width}%`,
+                          top: `${(-100 * person.photo.crop.y) / person.photo.crop.height}%`,
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      aria-hidden
+                      className="flex aspect-[4/5] w-full items-center justify-center rounded-[22px] bg-mint font-serif text-[4rem] font-light text-primary/50"
+                    >
+                      {person.initials}
+                    </div>
+                  )}
+                  <h3 className="heading-card mt-6 text-ink">{person.name}</h3>
+                  <p className="mt-1 text-sm font-semibold text-primary">
+                    {t(person.role)}
+                  </p>
+                  <p className="mt-3 text-[0.98rem] leading-[1.7] text-[#5e6e60]">
+                    {t(person.bio)}
+                  </p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
