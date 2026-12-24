@@ -36,15 +36,15 @@ describe("AboutPage", () => {
     });
     expect(screen.getByRole("img", { name: "Joao Cavalcanti" })).toHaveAttribute(
       "src",
-      expect.stringContaining("joao.jpg"),
+      expect.stringContaining("landing_website/joao.png"),
     );
     expect(screen.getByRole("img", { name: "Hunter Singh" })).toHaveAttribute(
       "src",
-      expect.stringContaining("hunter.jpg"),
+      expect.stringContaining("landing_website/hunter.png"),
     );
     expect(screen.getByRole("img", { name: "Faseeh Hyder" })).toHaveAttribute(
       "src",
-      expect.stringContaining("faseeh.jpg"),
+      expect.stringContaining("landing_website/faseeh.png"),
     );
   });
 

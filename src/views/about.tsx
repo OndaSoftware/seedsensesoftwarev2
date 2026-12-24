@@ -7,6 +7,7 @@ import { msg } from "@/i18n/translate";
 import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
 import PhotoCarousel from "@/components/about/PhotoCarousel";
+import { s3Media } from "@/lib/media";
 import { site } from "@/lib/site";
 
 function SectionLabel({
@@ -43,19 +44,19 @@ const team = [
     name: "Joao Cavalcanti",
     role: msg("Co-founder, Engineering"),
     bio: msg("Joao builds the software behind SeedSense. A Computer Science graduate of Cal Poly, Joao brings experience in product software development at Udemy, a large tech company."),
-    photo: "/images/team/joao.jpg",
+    photo: s3Media("joao.png"),
   },
   {
     name: "Hunter Singh",
     role: msg("Co-founder, Product"),
     bio: msg("Hunter shapes the product, drawing on an extensive background in agriculture. An Ag Business graduate of Cal Poly, he gained seed trialing experience at Santa Maria Seeds and now runs a seed testing lab."),
-    photo: "/images/team/hunter.jpg",
+    photo: s3Media("hunter.png"),
   },
   {
     name: "Faseeh Hyder",
     role: msg("Engineering"),
     bio: msg("Faseeh has been the main engineer on SeedSense since the project began in 2024. He works across the mobile app, the web app and the backend, including the offline sync that lets teams score trials without signal. He holds a degree in Computer Systems Engineering from Mehran University."),
-    photo: "/images/team/faseeh.jpg",
+    photo: s3Media("faseeh.png"),
   },
 ];
 
