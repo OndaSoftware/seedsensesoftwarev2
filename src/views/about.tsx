@@ -6,6 +6,7 @@ import { useT } from "@/i18n/client";
 import { msg } from "@/i18n/translate";
 import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
+import PhotoCarousel from "@/components/about/PhotoCarousel";
 import { s3Media } from "@/lib/media";
 import { site } from "@/lib/site";
 
@@ -38,42 +39,51 @@ const ondaLink = (c: ReactNode) => (
   </a>
 );
 
-/**
- * `crop` is the 4:5 area of the original photo to show, as fractions of its
- * width and height. It keeps the person large and other companies' trial signs
- * out of the frame.
- */
 const team = [
   {
     name: "Joao Cavalcanti",
-    initials: "JC",
     role: msg("Co-founder, Engineering"),
     bio: msg("Joao builds the software behind SeedSense. A Computer Science graduate of Cal Poly, Joao brings experience in product software development at Udemy, a large tech company."),
-    photo: {
-      src: s3Media("joao_in_the_field.jpeg"),
-      width: 768,
-      height: 1024,
-      crop: { x: 154 / 768, y: 330 / 1024, width: 448 / 768, height: 560 / 1024 },
-    },
+    photo: s3Media("joao.png"),
   },
   {
     name: "Hunter Singh",
-    initials: "HS",
     role: msg("Co-founder, Product"),
     bio: msg("Hunter shapes the product, drawing on an extensive background in agriculture. An Ag Business graduate of Cal Poly, he gained seed trialing experience at Santa Maria Seeds and now runs a seed testing lab."),
-    photo: {
-      src: s3Media("hunter_in_the_field.jpeg"),
-      width: 5120,
-      height: 3840,
-      crop: { x: 1700 / 5120, y: 1250 / 3840, width: 2000 / 5120, height: 2500 / 3840 },
-    },
+    photo: s3Media("hunter.png"),
   },
   {
     name: "Faseeh Hyder",
-    initials: "FH",
     role: msg("Engineering"),
     bio: msg("Faseeh has been the main engineer on SeedSense since the project began in 2024. He works across the mobile app, the web app and the backend, including the offline sync that lets teams score trials without signal. He holds a degree in Computer Systems Engineering from Mehran University."),
-    photo: null,
+    photo: s3Media("faseeh.png"),
+  },
+];
+
+const teamPhotos = [
+  {
+    src: s3Media("asta_2025_web.jpg"),
+    width: 900,
+    height: 1200,
+    caption: msg("Joao and Hunter at ASTA 2025"),
+  },
+  {
+    src: s3Media("asta_2026_web.jpg"),
+    width: 900,
+    height: 1200,
+    caption: msg("Our booth at ASTA 2026"),
+  },
+  {
+    src: s3Media("hunter_in_the_field_web.jpg"),
+    width: 900,
+    height: 1200,
+    caption: msg("Hunter in the pepper field"),
+  },
+  {
+    src: s3Media("joao_in_the_field.jpeg"),
+    width: 768,
+    height: 1024,
+    caption: msg("Joao in the pepper field"),
   },
 ];
 
@@ -150,30 +160,13 @@ export default function AboutPage() {
             {team.map((person, index) => (
               <li key={person.name}>
                 <Reveal delay={index as 0 | 1 | 2}>
-                  {person.photo ? (
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-mint">
-                      <Image
-                        src={person.photo.src}
-                        alt={person.name}
-                        width={person.photo.width}
-                        height={person.photo.height}
-                        className="absolute max-w-none"
-                        style={{
-                          width: `${100 / person.photo.crop.width}%`,
-                          height: `${100 / person.photo.crop.height}%`,
-                          left: `${(-100 * person.photo.crop.x) / person.photo.crop.width}%`,
-                          top: `${(-100 * person.photo.crop.y) / person.photo.crop.height}%`,
-                        }}
-                      />
-                    </div>
-                  ) : (
-                    <div
-                      aria-hidden
-                      className="flex aspect-[4/5] w-full items-center justify-center rounded-[22px] bg-mint font-serif text-[4rem] font-light text-primary/50"
-                    >
-                      {person.initials}
-                    </div>
-                  )}
+                  <Image
+                    src={person.photo}
+                    alt={person.name}
+                    width={900}
+                    height={1125}
+                    className="aspect-[4/5] w-full rounded-[22px] bg-mint object-cover"
+                  />
                   <h3 className="heading-card mt-6 text-ink">{person.name}</h3>
                   <p className="mt-1 text-sm font-semibold text-primary">
                     {t(person.role)}
@@ -185,6 +178,18 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="bg-cream px-6 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-[1100px]">
+          <Reveal>
+            <SectionLabel>{t("Outside the Office")}</SectionLabel>
+            <h2 className="heading-section mt-3 mb-10 text-forest">
+              {t("In the field and at ASTA.")}
+            </h2>
+          </Reveal>
+          <PhotoCarousel label={t("Team photos")} photos={teamPhotos} />
         </div>
       </section>
 
