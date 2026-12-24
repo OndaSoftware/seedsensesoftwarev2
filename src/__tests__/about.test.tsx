@@ -29,7 +29,7 @@ describe("AboutPage", () => {
     expect(screen.getByText(/are Cal Poly graduates/i)).toBeInTheDocument();
   });
 
-  it("introduces the team, with photos of the founders", () => {
+  it("introduces the team, with a photo of each person", () => {
     render(<AboutPage />);
     ["Joao Cavalcanti", "Hunter Singh", "Faseeh Hyder"].forEach((name) => {
       expect(screen.getByRole("heading", { level: 3, name })).toBeInTheDocument();
@@ -41,6 +41,10 @@ describe("AboutPage", () => {
     expect(screen.getByRole("img", { name: "Hunter Singh" })).toHaveAttribute(
       "src",
       expect.stringContaining("hunter_in_the_field.jpeg"),
+    );
+    expect(screen.getByRole("img", { name: "Faseeh Hyder" })).toHaveAttribute(
+      "src",
+      expect.stringContaining("faseeh.jpeg"),
     );
   });
 

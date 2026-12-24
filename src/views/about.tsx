@@ -46,7 +46,6 @@ const ondaLink = (c: ReactNode) => (
 const team = [
   {
     name: "Joao Cavalcanti",
-    initials: "JC",
     role: msg("Co-founder, Engineering"),
     bio: msg("Joao builds the software behind SeedSense. A Computer Science graduate of Cal Poly, Joao brings experience in product software development at Udemy, a large tech company."),
     photo: {
@@ -58,7 +57,6 @@ const team = [
   },
   {
     name: "Hunter Singh",
-    initials: "HS",
     role: msg("Co-founder, Product"),
     bio: msg("Hunter shapes the product, drawing on an extensive background in agriculture. An Ag Business graduate of Cal Poly, he gained seed trialing experience at Santa Maria Seeds and now runs a seed testing lab."),
     photo: {
@@ -70,10 +68,14 @@ const team = [
   },
   {
     name: "Faseeh Hyder",
-    initials: "FH",
     role: msg("Engineering"),
     bio: msg("Faseeh has been the main engineer on SeedSense since the project began in 2024. He works across the mobile app, the web app and the backend, including the offline sync that lets teams score trials without signal. He holds a degree in Computer Systems Engineering from Mehran University."),
-    photo: null,
+    photo: {
+      src: s3Media("faseeh.jpeg"),
+      width: 1000,
+      height: 1000,
+      crop: { x: 95 / 1000, y: 0, width: 800 / 1000, height: 1 },
+    },
   },
 ];
 
@@ -150,30 +152,21 @@ export default function AboutPage() {
             {team.map((person, index) => (
               <li key={person.name}>
                 <Reveal delay={index as 0 | 1 | 2}>
-                  {person.photo ? (
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-mint">
-                      <Image
-                        src={person.photo.src}
-                        alt={person.name}
-                        width={person.photo.width}
-                        height={person.photo.height}
-                        className="absolute max-w-none"
-                        style={{
-                          width: `${100 / person.photo.crop.width}%`,
-                          height: `${100 / person.photo.crop.height}%`,
-                          left: `${(-100 * person.photo.crop.x) / person.photo.crop.width}%`,
-                          top: `${(-100 * person.photo.crop.y) / person.photo.crop.height}%`,
-                        }}
-                      />
-                    </div>
-                  ) : (
-                    <div
-                      aria-hidden
-                      className="flex aspect-[4/5] w-full items-center justify-center rounded-[22px] bg-mint font-serif text-[4rem] font-light text-primary/50"
-                    >
-                      {person.initials}
-                    </div>
-                  )}
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-mint">
+                    <Image
+                      src={person.photo.src}
+                      alt={person.name}
+                      width={person.photo.width}
+                      height={person.photo.height}
+                      className="absolute max-w-none"
+                      style={{
+                        width: `${100 / person.photo.crop.width}%`,
+                        height: `${100 / person.photo.crop.height}%`,
+                        left: `${(-100 * person.photo.crop.x) / person.photo.crop.width}%`,
+                        top: `${(-100 * person.photo.crop.y) / person.photo.crop.height}%`,
+                      }}
+                    />
+                  </div>
                   <h3 className="heading-card mt-6 text-ink">{person.name}</h3>
                   <p className="mt-1 text-sm font-semibold text-primary">
                     {t(person.role)}
