@@ -44,7 +44,7 @@ describe("AboutPage", () => {
     );
     expect(screen.getByRole("img", { name: "Faseeh Hyder" })).toHaveAttribute(
       "src",
-      expect.stringContaining("faseeh.jpeg"),
+      expect.stringContaining("faseeh.jpg"),
     );
   });
 

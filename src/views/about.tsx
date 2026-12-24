@@ -7,7 +7,6 @@ import { msg } from "@/i18n/translate";
 import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
 import PhotoCarousel from "@/components/about/PhotoCarousel";
-import { s3Media } from "@/lib/media";
 import { site } from "@/lib/site";
 
 function SectionLabel({
@@ -56,7 +55,7 @@ const team = [
     name: "Faseeh Hyder",
     role: msg("Engineering"),
     bio: msg("Faseeh has been the main engineer on SeedSense since the project began in 2024. He works across the mobile app, the web app and the backend, including the offline sync that lets teams score trials without signal. He holds a degree in Computer Systems Engineering from Mehran University."),
-    photo: s3Media("faseeh.jpeg"),
+    photo: "/images/team/faseeh.jpg",
   },
 ];
 
