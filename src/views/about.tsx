@@ -62,25 +62,25 @@ const team = [
 
 const teamPhotos = [
   {
-    src: "/images/team/asta-2025.jpg",
+    src: s3Media("asta_2025_web.jpg"),
     width: 900,
     height: 1200,
     caption: msg("Joao and Hunter at ASTA 2025"),
   },
   {
-    src: "/images/team/asta-2026.jpg",
+    src: s3Media("asta_2026_web.jpg"),
     width: 900,
     height: 1200,
     caption: msg("Our booth at ASTA 2026"),
   },
   {
-    src: "/images/team/hunter-field.jpg",
+    src: s3Media("hunter_in_the_field_web.jpg"),
     width: 900,
     height: 1200,
     caption: msg("Hunter in the pepper field"),
   },
   {
-    src: "/images/team/joao-field.jpg",
+    src: s3Media("joao_in_the_field.jpeg"),
     width: 768,
     height: 1024,
     caption: msg("Joao in the pepper field"),

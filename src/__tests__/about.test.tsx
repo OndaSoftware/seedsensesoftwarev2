@@ -51,12 +51,15 @@ describe("AboutPage", () => {
   it("shows the field and ASTA photos in a carousel", () => {
     render(<AboutPage />);
     [
-      "Joao in the pepper field",
-      "Our booth at ASTA 2026",
-      "Hunter in the pepper field",
-      "Joao and Hunter at ASTA 2025",
-    ].forEach((name) => {
-      expect(screen.getByRole("img", { name })).toBeInTheDocument();
+      ["Joao and Hunter at ASTA 2025", "asta_2025_web.jpg"],
+      ["Our booth at ASTA 2026", "asta_2026_web.jpg"],
+      ["Hunter in the pepper field", "hunter_in_the_field_web.jpg"],
+      ["Joao in the pepper field", "joao_in_the_field.jpeg"],
+    ].forEach(([name, file]) => {
+      expect(screen.getByRole("img", { name })).toHaveAttribute(
+        "src",
+        expect.stringContaining(`landing_website/${file}`),
+      );
     });
     expect(screen.getByRole("button", { name: "Previous photo" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Next photo" })).toBeEnabled();
