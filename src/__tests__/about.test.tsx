@@ -36,16 +36,30 @@ describe("AboutPage", () => {
     });
     expect(screen.getByRole("img", { name: "Joao Cavalcanti" })).toHaveAttribute(
       "src",
-      expect.stringContaining("joao_in_the_field.jpeg"),
+      expect.stringContaining("joao.jpg"),
     );
     expect(screen.getByRole("img", { name: "Hunter Singh" })).toHaveAttribute(
       "src",
-      expect.stringContaining("hunter_in_the_field.jpeg"),
+      expect.stringContaining("hunter.jpg"),
     );
     expect(screen.getByRole("img", { name: "Faseeh Hyder" })).toHaveAttribute(
       "src",
       expect.stringContaining("faseeh.jpeg"),
     );
+  });
+
+  it("shows the field and ASTA photos in a carousel", () => {
+    render(<AboutPage />);
+    [
+      "Joao in the pepper field",
+      "Our booth at ASTA 2026",
+      "Hunter in the pepper field",
+      "Joao and Hunter at ASTA 2025",
+    ].forEach((name) => {
+      expect(screen.getByRole("img", { name })).toBeInTheDocument();
+    });
+    expect(screen.getByRole("button", { name: "Previous photo" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Next photo" })).toBeEnabled();
   });
 
   it("links to the Onda Software website", () => {
